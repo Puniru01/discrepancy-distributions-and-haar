@@ -1,0 +1,151 @@
+\documentclass[10pt,a4paper,UTF8,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[a4paper,left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{graphicx,xcolor,fancyhdr}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\title{各固定维数中偏差的正比例分布下界}
+
+\definecolor{Ocean}{HTML}{006763}
+\definecolor{Slate}{HTML}{22364B}
+\usepackage[unicode,bookmarks=false,colorlinks=true,linkcolor=Ocean,citecolor=Ocean,urlcolor=Ocean]{hyperref}
+\hypersetup{pdfauthor={Puniru},pdftitle={各固定维数中偏差的正比例分布下界},pdfsubject={AIM 536 / B2 / Technical notes in Chinese}}
+\author{Puniru}
+\date{Version 1.0}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{Ocean}\bfseries AIM 536\quad / \quad B2}
+\fancyhead[R]{\sffamily\small\color{Slate}Technical notes in Chinese}
+\fancyfoot[L]{\sffamily\footnotesize\color{Slate}Puniru\quad / \quad v1.0}
+\fancyfoot[R]{\sffamily\small\bfseries\color{Ocean}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{empty}
+\noindent{\sffamily\small\bfseries\color{Ocean}AIM 536\quad / \quad B2\hfill DISTRIBUTIONS AND HAAR\par}
+\vspace{3pt}\noindent{\color{Ocean}\rule{\linewidth}{1.15pt}\par}
+\vspace{12pt}
+{\raggedright\color{Slate}\LARGE\bfseries\@title\par}
+\vspace{11pt}
+{\noindent\sffamily\color{Slate}\bfseries\@author\hfill\normalfont\sffamily\small Technical notes in Chinese\quad / \quad\@date\par}
+\vspace{10pt}}
+\makeatother
+\allowdisplaybreaks[2]
+\raggedbottom
+\tolerance=2600
+\emergencystretch=4em
+\begin{document}
+\maketitle
+\noindent{\small\color{Ocean}中文证明札记\quad / \quad 配合英文工作稿阅读。定理的完整表述与适用范围以同版英文稿为准。}\par
+\section{固定维数下的分布下界}
+
+在 $[0,1)^d$ 上取勒贝格概率测度，$d\ge2$。若函数与至少一个坐标无关，就称它为缺轴项。设 $z_j$ 是任意 $N\ge1$ 个点，允许重复，$w_j$ 是任意实数，$V$ 是有限个几乎处处有限的可测缺轴项之和。逐坐标严格比较 $z_j<x$，令
+\[
+ G(x)=\sum_{j=1}^N w_j\mathbf 1_{\{z_j<x\}}-N\prod_{a=1}^d x_a+V(x).
+\]
+则有只依赖于 $d$ 的 $c_d>0$ 使得
+\[
+ \big|\{x:|G(x)|\ge c_d(\log(2+N))^{(d-1)/2}\}\big|\ge c_d.
+\]
+体积项系数始终为 $N$。证明不要求 $G$ 满足矩上界。关键在于给定一个大集合 $A$ 后，构造完全支撑在 $A$ 上、仍能逐轴消去缺轴项的测试函数。
+
+\subsection{从空盒得到局部配对}
+
+记 $E_i^a$ 为沿第 $a$ 轴在深度 $i$ 的半开二进区间内取平均，其他坐标固定。令 $h_i^a$ 在该区间左、右半段分别取 $-1,1$。形状 $r=(r_1,\dots,r_d)$ 对应各边深度为 $r_a$ 的二进盒，写 $H_r=\prod_a h_{r_a}^a$。
+
+取 $n=\lceil\log_2 N\rceil+2$，考察所有 $\sum_a r_a=n$ 的形状，共有 $L=\binom{n+d-1}{d-1}$ 个。每种形状中含点盒的总体积至多 $N2^{-n}\le1/4$。在空盒 $Q=\prod_a I_a$ 上，每个点至少有一个坐标落在相应区间外，故它的指示函数在盒内缺轴。把体积项按左端点展开，除去缺轴项后只剩
+\[
+ B_Q=-N\prod_a(x_a-\inf I_a),\quad
+ \|B_Q\|_\infty\le\tfrac14,\quad
+ |Q|^{-1}\left|\int_Q B_QH_r\right|=4^{-d}N2^{-n}\ge 4^{-d}/8 .
+\]
+最后一个等式来自单轴积分 $\int_I(x-\inf I)h_i(x)\,dx=|I|^2/4$。下文要在 $A$ 上保留这些配对的总量。
+
+\section{在较大集合上实现给定的边际平均}
+
+固定非空 $S\subseteq[d]=\{1,\ldots,d\}$ 以及各轴深度。记 $E_T=\prod_{a\in T}E_{r_a}^a$ 和 $h_T=\prod_{a\in T}h_{r_a}^a$，空积分别为恒等算子与常数一。令 $\eta=2^{-4d-6}$。假定 $A_-\subseteq A_+$，并且在 $A_-$ 上有
+\[
+ E_T\mathbf 1_{A_+^c}\le \tfrac12\eta^{|T|}
+ \quad(\varnothing\ne T\subseteq S).
+\]
+给定支撑在 $A_-$ 上的 $Z\in L^2$，找支撑在 $A_+$ 上的 $Y$，使
+\[
+ E_{\{a\}}Y=E_{\{a\}}Z\quad(a\in S),\qquad
+ \|Y\|_2^2\le 4\sum_{a\in S}\|E_{\{a\}}Z\|_2^2 .
+\]
+右侧只需要控制边际平均。写 $B=\mathbf 1_{A_+^c}$。对每个 $J\subseteq S$ 定义
+\[
+ U_J=\bigcap_{K\subseteq J}
+ \{E_{S\setminus K}B\le\tfrac12\eta^{|S\setminus K|}\}.
+\]
+于是 $A_-\subseteq U_S\subseteq A_+$，$U_S\subseteq U_J$，且 $\mathbf 1_{U_J}$ 在 $S\setminus J$ 的各平均区间上为常数。在 $U_J$ 上再检验 $U_S$ 的条件时，仅需处理 $K\not\subseteq J$。对其左侧施加 $E_{S\setminus J}$ 得到 $E_{S\setminus(K\cap J)}B$，除以原阈值至多为 $\eta^{|K\setminus J|}$。由马尔可夫不等式并对 $K$ 求和，
+\[
+ E_{S\setminus J}\mathbf 1_{U_S^c}\le 2^d\eta\quad\text{在 }U_J\text{ 上}.
+\]
+
+取正交投影
+\[
+ P=I-\prod_{a\in S}(I-E_{\{a\}})
+   =\sum_{\varnothing\ne T\subseteq S}(-1)^{|T|+1}E_T.
+\]
+平均算子两两交换，故非空 $T$ 满足 $E_TP=E_T$，且 $\|PZ\|_2^2\le\sum_{a\in S}\|E_{\{a\}}Z\|_2^2$。令
+\[
+ Z_0=PZ,\qquad Z_{l+1}=P(\mathbf 1_{U_S^c}Z_l).
+\]
+归纳可知 $E_TZ_l$ 支撑在 $U_{S\setminus T}$ 上。初始时用 $E_TZ_0=E_TZ$，递推时用
+\[
+ E_TZ_{l+1}=E_TZ_l-E_T(\mathbf 1_{U_S}Z_l).
+\]
+因此 $\|\mathbf 1_{U_S^c}E_TZ_l\|_2\le(2^d\eta)^{1/2}\|E_TZ_l\|_2$。将 $Z_l=PZ_l$ 展开后有
+$\|Z_{l+1}\|_2\le 2^d(2^d\eta)^{1/2}\|Z_l\|_2\le\|Z_l\|_2/2$。于是 $Y=\sum_{l\ge0}\mathbf 1_{U_S}Z_l$ 在 $L^2$ 中收敛。上式逐项相消给出所需的边际平均，几何级数给出范数界。
+
+\section{同时校正所有形状}
+
+设 $|A^c|=\delta$。从 $A_d=A$ 倒推，在 $A_j$ 中保留同时满足上一节条件的点，得到 $A_{j-1}$。这里 $A_+=A_j$，对所有非空 $T\subseteq[d]$ 和深度 $0\le r_a\le n$ 取交集。固定 $T$ 后，对深度取上确界可用各方向的二进极大算子依次控制。由单轴 Doob 不等式，每个算子的 $L^2$ 范数至多为二。对坐标子集求和即得 $|A_0^c|\le C_d\delta$，常数与 $n$ 无关。
+
+置 $\Phi_\varnothing=\mathbf 1_{A_0}$。按 $|S|$ 递增构造只使用深度 $r_S$、支撑在 $A_{|S|}$ 的 $\Phi_S$，要求
+\[
+ E_{\{a\}}\!\left(h_{\{a\}}(\Phi_S+\Phi_{S\setminus\{a\}})\right)=0
+ \quad(a\in S).
+\]
+对 $Z=-h_S\sum_{T\subsetneq S}\Phi_T$ 使用上一节的构造，令 $\Phi_S=h_SY$。在 $E_{\{a\}}Z$ 中，把含 $a$ 的真子集与删去 $a$ 后的子集配对，已知等式消去每一对，唯一余项为
+$-h_{S\setminus\{a\}}E_{\{a\}}(h_{\{a\}}\Phi_{S\setminus\{a\}})$。
+这同时证明新等式，并给出
+\[
+ \|\Phi_S\|_2^2\le4\sum_{a\in S}
+ \|E_{\{a\}}(h_{\{a\}}\Phi_{S\setminus\{a\}})\|_2^2 .
+\]
+右侧第 $a$ 项中旧函数与 $r_a$ 无关。用 $h_i^aE_i^a(h_i^a f)=(E_{i+1}^a-E_i^a)f$ 的正交性，先对 $r_a$ 求和。当 $|S|=1$ 时可先从 $\Phi_\varnothing$ 中减去一。因此归纳得到
+$\sum_{r_S}\|\Phi_S(r_S)\|_2^2\le C_d\delta$，其中 $S\ne\varnothing$。
+
+令 $F_r=\sum_{S\subseteq[d]}\Phi_S(r_S)$。它支撑在 $A$ 上，且
+\[
+ E_{r_a}^a(H_rF_r)=0,\qquad
+ \left\|\max_r|1-F_r|\right\|_2\le C_d\sqrt\delta .
+\]
+后一式用每个非空 $S$ 对应的平方和开根号来控制上确界。若 $m_r$ 在相应形状的盒内为常数，则对在 $A$ 上有界的 $U$ 有
+\[
+ \left|\int U\sum_r m_rH_rF_r\right|
+ \le C_d\|U\mathbf 1_A\|_\infty\Big(\sum_r\|m_r\|_2^2\Big)^{1/2}.
+\]
+事实上，固定 $S$，按 $r_S$ 对 $m_rH_r$ 分组。不同形状的原始 Haar 函数正交，故各组范数平方和仍是 $\sum_r\|m_r\|_2^2$。再与 $\Phi_S$ 的平方和配对即可。
+
+\section{下界与两种推广}
+
+若 $|\{|G|\ge c\sqrt L\}|<c$，取其补集，再删去空盒上任一缺轴项过大的部分。这样的项只有有限个，故余集 $A$ 可满足 $\delta\le2c$。分别截断这些项仍保留各自缺失的坐标，在测试函数的支撑上也没有改变。取 $m_r$ 在空盒上为局部配对的符号，在其他盒上为零。由上节的两条估计，
+\[
+ C_dcL\ge\int G\sum_r m_rH_rF_r
+ \ge \big((3/4)4^{-d}/8-C_d\sqrt{2c}\big)L .
+\]
+取足够小的 $c$ 即矛盾。由 $L\asymp_d(\log(2+N))^{d-1}$ 得主结论。
+
+\paragraph{带权判据。}
+一般地，在各使用盒上设 $F=B_Q+\sum_a U_{Q,a}(x_{\widehat a})$，各项可积且 $|B_Q|\le b_Q$。令 $m_r,b_r$ 分别在盒上取非负值 $m_Q,b_Q$，未用盒取零。写 $h_Q=\mathbf 1_Q H_r$。若
+\[
+ \sum_r\int m_r^2\le L,\quad
+ \Big\|\sum_r m_rb_r\Big\|_2\le BL,\quad
+ \sum_{r,Q}m_Q\left|\int Fh_Q\right|\ge\alpha L
+\]
+且 $B,\alpha,L>0$，则同样得到 $|\{|F|\ge c\sqrt L\}|\ge c$，其中 $c$ 只依赖 $d,B,\alpha$。只需给各权重乘上局部配对的符号，并用共同误差 $\max_r|1-F_r|$ 与 $\sum_r m_rb_r$ 作一次柯西不等式，损失至多 $C_dBL\sqrt\delta$。
+
+\paragraph{有限乘积上的另一条证明。}
+英文附录把边际平均写成带符号的边界。把固定若干坐标的部分取值称为一个面，边界算子 $\partial$ 按坐标次序交替删去一项。对每个原始面 $\tau$，先在子面上统一选好填充，再填充闭链 $\tau-H\partial\tau$，便有 $\partial H\tau+H\partial\tau=\tau$。沿轴逐次选择锚点，每次要求有限列表中的所有新面都能在下一层集合中补全。每个面只有少量禁选值，维数固定时可使每次选择的可用比例至少为一半。一个输出只涉及原始输入的子面，所用抽样个数有维数上界。将其联合分布与独立均匀分布比较，再用对偶性，就得到与投影法同型的平方范数界。该证明先在网格上完成，再用条件平均和截断回到可测函数。
+
+\end{document}

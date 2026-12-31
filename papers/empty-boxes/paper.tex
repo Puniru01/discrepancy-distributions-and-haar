@@ -1,0 +1,438 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{graphicx,xcolor,fancyhdr}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\osc}{\operatorname{osc}}
+\title{Empty Boxes for Arbitrary Real Weights and the Signed Small Ball Inequality in Dimension Three}
+
+\definecolor{Ocean}{HTML}{006763}
+\definecolor{Slate}{HTML}{22364B}
+\usepackage[unicode,bookmarks=false,colorlinks=true,linkcolor=Ocean,citecolor=Ocean,urlcolor=Ocean]{hyperref}
+\hypersetup{pdfauthor={Puniru},pdftitle={Empty Boxes for Arbitrary Real Weights and the Signed Small Ball Inequality in Dimension Three},pdfsubject={AIM 536 / B1 / Working paper}}
+\author{Puniru}
+\date{Version 1.0}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{Ocean}\bfseries AIM 536\quad / \quad B1}
+\fancyhead[R]{\sffamily\small\color{Slate}Working paper}
+\fancyfoot[L]{\sffamily\footnotesize\color{Slate}Puniru\quad / \quad v1.0}
+\fancyfoot[R]{\sffamily\small\bfseries\color{Ocean}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{empty}
+\noindent{\sffamily\small\bfseries\color{Ocean}AIM 536\quad / \quad B1\hfill DISTRIBUTIONS AND HAAR\par}
+\vspace{3pt}\noindent{\color{Ocean}\rule{\linewidth}{1.15pt}\par}
+\vspace{12pt}
+{\raggedright\color{Slate}\LARGE\bfseries\@title\par}
+\vspace{11pt}
+{\noindent\sffamily\color{Slate}\bfseries\@author\hfill\normalfont\sffamily\small Working paper\quad / \quad\@date\par}
+\vspace{10pt}}
+\makeatother
+\allowdisplaybreaks[2]
+\raggedbottom
+\tolerance=2600
+\emergencystretch=4em
+\begin{document}
+\maketitle
+\begin{abstract}
+We obtain the lower bound $c(\log(2+M))^{3/2}/M$ for the
+supremum discrepancy of any $M$-node cubature rule for Lebesgue
+measure in dimension three, with arbitrary real weights.
+For three-dimensional Haar sums with arbitrary coarser levels,
+we obtain $c_\theta(n+1)^{3/2}$ if the absolute coefficients are
+at least one on a fraction $\theta$ of the critical boxes.
+No upper bound on the other coefficients is needed.
+The first step is a sequential convex minimization that
+preserves all the relevant box probabilities. In a fixed-path
+estimate in the opposite order, the correction terms are
+additive on the testing rectangles. We give all details, including
+the conditional product comparison used in this step.
+\end{abstract}
+
+\section{A criterion on dyadic boxes}
+Use Lebesgue probability on $[0,1)^3$ with coordinates $(t,y,z)$.
+All dyadic intervals are half open. Write $I_i(t)$ for the interval
+of length $2^{-i}$ containing $t$ and $\epsilon_i(t)$ for the
+sign of the child (right positive), $i\ge0$.
+For a real bounded measurable function $G$ put
+\[
+ A_i(t,y,z)=2^i\int_{I_i(t)}\epsilon_i(u)G(u,y,z)\,du.
+\]
+Write $\Delta A$ for the rectangular difference
+$A(y_+,z_+)-A(y_+,z_-)-A(y_-,z_+)+A(y_-,z_-)$, at a fixed $t$.
+
+Let $m=n+1$. For $0\le i\le n$ and $0\le r\le n-i$
+put $b=n-i-r$. For each shape $(i,r,b)$ designate any subset of
+its boxes $I\times R$, where $I$ has depth $i$ and $R=J\times L$
+has depths $r,b$. Put
+\[
+ d_i(t,y,z)=\frac1m\sum_{r=0}^{n-i}
+  \one_{\{I_i(t)\times I_r(y)\times I_{n-i-r}(z)
+                    \ \text{is designated}\}} .
+\]
+The designation is constant on the specified box.
+
+\begin{theorem}\label{criterion}
+Fix $\theta,\rho,K>0$. Suppose
+$\sum_{i=0}^n\int d_i\ge\theta m$.
+For each designated $I\times R$ assume there is a number $a=a_{I,R}\ge1$ such that
+\begin{enumerate}
+\item For each $t\in I$ and almost every choice of the four
+endpoints in $J,J,L,L$, one has
+$|\Delta A_i|\le K a$ and $\sum_{j=i+1}^n|\Delta A_j|\le K$.
+\item When the minus endpoints are in the first quarters and the
+plus endpoints in the last quarters, one has
+$s_{I,R}\Delta A_i\ge\rho a$ almost everywhere, for a fixed
+$s_{I,R}\in\{-1,1\}$.
+\end{enumerate}
+For all sufficiently large $m$ there is a probability $\nu$ with
+density at most $2^m$ such that
+\[
+           \E_\nu G-\int G\ge c m^{3/2}
+\]
+where $c>0$ and the size threshold depend only on $\theta,\rho,K$.
+The assertion applies also to $-G$ with another law.
+\end{theorem}
+
+\section{Preserving the probabilities of the boxes}
+
+Let $\lambda=m^{-1/2}$. For each $i$ let $V_i$ be the span of
+the indicators of all spatial dyadic rectangles whose two depths
+sum to at most $n-i$. Starting with $p_0=1$ and proceeding in
+increasing order of $i$, on each time prefix $I$ of depth $i$
+minimize
+\[
+         \int p_i(t,y,z)\log\cosh(\lambda A_i(t,y,z)+P(y,z))
+                         \,dy\,dz,\qquad P\in V_i .
+\]
+Both $p_i$ and $A_i$ use only that prefix in time. The density
+$p_i$ is strictly positive almost everywhere. The minimum
+exists by finite dimensionality, since $\log\cosh u\ge|u|-\log 2$
+and $\int p_i|P|$ is a norm on $V_i$. Write $P_i$ for the
+resulting prefix-dependent minimizer. With $f_i=\lambda A_i+P_i$
+put
+\[
+        p_{i+1}=p_i(1+\epsilon_i\tanh f_i).
+\]
+These densities remain strictly positive and bounded by $2^{i+1}$.
+The Euler equation and time averaging give
+\begin{align}
+  &\int p_i V\tanh f_i\,dy\,dz=0\qquad(V\in V_i)
+                                      \quad\text{on each } I,\label{orth}\\
+  &2^i\int_I p_{i+1}(u,y,z)\,du=p_i(t,y,z).
+\end{align}
+
+Use $\nu$ of density $p_m$ relative to Lebesgue measure.
+The spatial marginal is uniform. Given the spatial coordinates
+and the time prefix of length $i$, the next sign has mean
+$\tanh f_i$. In particular
+$\E_\nu\epsilon_i P_i=0$ by \eqref{orth}. On any time prefix
+of depth $i$ we have $\int p_i V=\int V$ in space for $V\in V_i$,
+by applying \eqref{orth} successively to earlier prefixes,
+using $V_i\subseteq V_j$ for $j<i$. Thus
+\begin{equation}\label{preserve}
+   \E_\nu d_i=\int d_i .
+\end{equation}
+The log of $p_m$ is $\sum_i(\epsilon_i f_i-\log\cosh f_i)$.
+Let $G_i$ be the average of $G$ in time at depth $i$.
+Since $\epsilon_i A_i=G_{i+1}-G_i$ and $\nu$ is uniform
+in the remaining time bits given the first $m$ and space,
+\begin{equation}\label{budget}
+ \KL(\nu\Vert\Leb^3)+\E_\nu\sum_i\log\cosh f_i
+           =\lambda\left(\E_\nu G-\int G\right).
+\end{equation}
+
+For a small positive constant $\eta$ put
+$g_i=\eta(1-d_i)$, and let $\psi(v)=\log(\sinh(v)/v)$,
+with $\psi(0)=0$. We have $0\le\psi\le\log\cosh$.
+It suffices to show for every fixed time path
+\begin{equation}\label{target}
+ -\log\int\exp\left\{-\sum_i(g_i+\psi(f_i))\right\}dy\,dz
+                            \ge\eta(1-\theta/2)m .
+\end{equation}
+Indeed the entropy inequality (nonnegativity of relative
+entropy against the normalized exponential density) gives this
+lower bound also for
+$\KL(\nu\Vert\Leb^3)+\E_\nu\sum_i(g_i+\psi(f_i))$.
+By \eqref{preserve} we have $\E_\nu\sum_i g_i\le\eta(1-\theta)m$,
+so \eqref{budget} proves the result with $c=\eta\theta/2$.
+
+\section{Two charts for a suffix}
+
+Fix any time path. Write
+\[
+ Z_k=\int\exp\left\{-\sum_{j=k}^n(g_j+\psi(f_j))\right\}\,dy\,dz,
+ \quad 0\le k\le m,\qquad H_*=-\log Z_0 .
+\]
+Let $\sigma_k$ be the corresponding normalized probability
+in space, with $\sigma_m=\Leb^2$. Put
+$\kappa_i=\log(Z_{i+1}/Z_i)$. Then
+\begin{equation}\label{kappa}
+ \sum_{i=0}^n\kappa_i=H_*,\qquad
+ \E_{\sigma_i}e^{g_i+\psi(f_i)}=e^{\kappa_i},\qquad
+ d\sigma_i=e^{\kappa_i-g_i-\psi(f_i)}\,d\sigma_{i+1}.
+\end{equation}
+We may assume $H_*\le\eta m$, else \eqref{target} holds.
+In what follows all constants can depend on $K,\rho,\theta$,
+and are independent of $\eta$ for $0<\eta\le1$.
+
+For a given $i$ we will use $k=i$ and $k=i+1$.
+Under $\sigma_k$ add independent marks $T_j$, $k\le j\le n$,
+conditionally on the spatial point, with densities
+\[
+   \tfrac12 e^{\psi(f_j)}\sech u\,\sech(u-f_j).
+\]
+Here $\tfrac12\int\sech u\,\sech(u-v)\,du=v/\sinh v$
+by integration of the difference of two hyperbolic tangents.
+Write $T'_j=T_j-f_j$ and use $\Gamma_k$ for this extension.
+Relative to Lebesgue probability in space times independent
+marks of density $\tfrac12\sech^2 u$, the entropy of the joint
+law in either chart $T$ or $T'$ is at most $H_*$.
+Indeed the conditional entropy of either mark relative to the
+reference equals $\psi(f_j)$ by the symmetry $u\mapsto f_j-u$.
+Add this to the spatial entropy and use $g_j\ge0$ and $Z_k\ge Z_0$.
+
+Consider the designated $R$ at depth pair $(r,b)$ for the
+current $i$. We will use the chart calculation on these families:
+\[
+  k=i:\ a\le\sqrt m;\qquad k=i+1:\ a>\sqrt m .
+\]
+On $R$ each $g_j$ with $j\ge k$ is additive in $y,z$ because
+a rectangle of depth sum at most $n-i$ cannot cut the interior
+in both coordinates. The same is true for $P_j$.
+Write $\sum_{j=k}^n g_j=g^y(y)+g^z(z)$ there, and
+\[
+ f_j=u_j(y)-v_j(z)+e_j(y,z),\qquad
+ u_j(y)=f_j(y,z_0),\qquad v_j(z)=f_j(y_0,z_0)-f_j(y_0,z).
+\]
+Choose a common generic base point $(y_0,z_0)\in R$ by Fubini.
+By the first hypothesis, almost everywhere
+\[
+    \sum_{j=k}^n|e_j|\le B_R,\qquad
+  B_R=\begin{cases}
+      K\lambda(1+a),& k=i,\\
+      K\lambda,& k=i+1 .
+       \end{cases}
+\]
+In particular $B_R\le 2K$ throughout these families.
+Set $S=T+v(Z)$ and $S'=T'+u(Y)$ on this rectangle, where
+$Y,Z$ denote the spatial coordinates. In the first chart the
+joint density, apart from the constant $Z_k^{-1}$, is
+\[
+ \Phi^+=e^{-g^y-g^z}\prod_{j=k}^n
+      \tfrac12\sech(s_j-v_j(z))\sech(s_j-u_j(y)-e_j).
+\]
+In the second chart $\Phi^-$ has $+e_j$ in the first
+argument and no error in the second.
+Deleting all errors gives the same density $\Phi^0$.
+Normalize it on $R$ and the marks to obtain $\Gamma_R^0$.
+Given $s$, the two coordinates are now independent; denote
+their conditional distributions by $\alpha_s,\beta_s$.
+As $|(\log\sech)'|\le1$,
+\begin{equation}\label{ratio}
+     |\log(\Phi^0/\Phi^\pm)|\le B_R .
+\end{equation}
+This bounds normalized density ratios in both directions
+by $e^{2B_R}$, also for conditional laws of one coordinate
+given the other coordinate and the local mark vector.
+
+Call a state $(R,s)$ regular if each of the first and last
+quarters in both coordinates has conditional probability at
+least $d=e^{-4K}/8$ under the respective reference laws.
+For either family,
+\begin{equation}\label{regular}
+    \sum_r\sum_R \sigma_k(R)\,
+        \Gamma_R^0\{(R,s)\text{ is irregular}\}\le C_K H_* .
+\end{equation}
+Here and below sums over $R$ use the specified family for a
+given $r$. To prove this, condition on $(Z,T,I_r(Y))$ in
+the first chart. Relative entropy of the next two-bit label
+from uniform, averaged over these conditioning variables and
+summed in $r$, is at most $2H_*$ by the chain rule because each
+bit occurs at most twice. A quarter with conditional
+probability below $1/8$ costs at least a fixed positive entropy
+by Pinsker's inequality. Within $R$ the conditioning information
+equals $(R,Z,S)$. If $\alpha_s$ gives too little mass to a
+quarter, \eqref{ratio} gives actual probability below $1/8$
+for that quarter, for almost all such states. Transfer the
+probability of this bad state to the normalized reference
+using \eqref{ratio}. For $Z$ use $(Y,T',I_b(Z))$ in the
+second chart, where all $b=n-i-r$ are distinct. This proves
+\eqref{regular}, including the case of an empty mark vector.
+
+\section{A lower bound for the suffix increments}
+
+We show that $\kappa_i\ge\eta(1-\theta/2)$ for all $i$.
+Suppose to the contrary that one increment is smaller.
+By Jensen's inequality applied to \eqref{kappa},
+\[
+    \E_{\sigma_i}d_i>\theta/2 .
+\]
+Moreover $e^{\psi(u)}\ge1+u^2/6$ and
+$1-e^{-\psi(u)}\gtrsim\min(u^2,1)$. Hence
+\begin{equation}\label{small}
+ \E_{\sigma_i} f_i^2\le 6(e^{\kappa_i}-1)\le C\eta,\qquad
+ \E_{\sigma_{i+1}}\min(f_i^2,1)\le C(1-e^{-\kappa_i})\le C\eta .
+\end{equation}
+
+First use the family $a>\sqrt m$, with $k=i+1$.
+At a regular state draw independent endpoints from $\alpha_s$
+and $\beta_s$, using their unnormalized restrictions to
+the first and last quarters on each axis. This measure on
+quadruples has mass at least $d^4$. Each corner marginal is
+dominated by $\alpha_s\otimes\beta_s$. Since $P_i$ is
+additive, $|\Delta f_i|\ge\lambda\rho a>\rho$ on almost
+every quadruple. Thus at least one of the four absolute
+corner values exceeds $\rho/4$. The reference conditional
+expectation of $\min(f_i^2,1)$ is at least
+$d^4\min(\rho^2/16,1)/4$. Transfer to $\sigma_{i+1}$ by
+\eqref{ratio}, sum over $r$, and use
+\eqref{regular} and \eqref{small}. This gives
+\[
+ \sum_{r,R:\,a>\sqrt m}\sigma_{i+1}(R)
+                  \le C(\eta m+H_*)\le C'\eta m .
+\]
+The corresponding sum with $\sigma_i$ is at most $e^{\kappa_i}$
+times this by \eqref{kappa}. Taking $\eta$ small, we obtain
+\begin{equation}\label{many}
+  \sum_{r,R:\,a\le\sqrt m}\sigma_i(R)
+     \Gamma_R^0\{(R,s)\text{ is regular}\}\ge \theta m/4
+\end{equation}
+using \eqref{regular} with $k=i$.
+
+In this second family let $J_\pm,L_\pm$ be the extreme
+quarters, with $+$ for the last. On regular states put
+\begin{align*}
+ u_s^*(y)&=\one_{J_+}(y)\alpha_s(J_-)
+                  -\one_{J_-}(y)\alpha_s(J_+),\\
+ v_s^*(z)&=\one_{L_+}(z)\beta_s(L_-)
+                  -\one_{L_-}(z)\beta_s(L_+),\\
+ \Theta_r(y,z,s)&=s_{I,R} a^{-1} u_s^*(y)v_s^*(z).
+\end{align*}
+Use zero elsewhere. Given $s$, the reference integral of
+$f_i\Theta_r$ is $s_{I,R}/a$ times the quadruple integral
+of $\Delta f_i$ as above, and is at least $\lambda\rho d^4$
+on regular states. The reference mean of $\Theta_r$
+given $(s,z)$ is zero. On $\Gamma_i$ evaluate at $s=T+v(Z)$
+for the local parent and correct by
+$\widetilde\Theta_r=(\Phi^0/\Phi^+)\Theta_r$, using zero
+outside the family. If $\Pi_l$ denotes conditional expectation
+given $(Z,T,I_l(Y))$ on $\Gamma_i$, then
+\begin{align}
+  \Pi_r\widetilde\Theta_r&=0,\qquad
+  \Pi_{r+2}\Theta_r=\Theta_r,\qquad
+  |\widetilde\Theta_r-\Theta_r|\le C_K\lambda,\label{correct}\\
+  \sum_r\E_{\Gamma_i} f_i\widetilde\Theta_r&\ge c_0\lambda m .
+                                                        \label{pair}
+\end{align}
+Indeed, the density ratio restores the reference numerator
+in the first identity. The uncorrected score needs only
+the quarter of $Y$ once $R,Z,T$ are known. The error estimate
+uses $a^{-1}(e^{B_R}-1)\le C_K\lambda$.
+For \eqref{pair} the integral on each $R$ is its normalized
+reference pairing times
+$\sigma_i(R)\int\Phi^0/\int\Phi^+$, so use
+\eqref{ratio} and \eqref{many}. Here $c_0>0$ is
+independent of small $\eta$.
+
+Now $(1-\Pi_r)\Theta_r$ have norms at most one, and for
+indices of the same parity these functions are orthogonal.
+By \eqref{correct} the sum of the corrected scores has
+$L^2(\Gamma_i)$ norm at most
+$2\sqrt m+C_K m\lambda\le C'_K\sqrt m$.
+Cauchy--Schwarz in \eqref{pair} gives
+$\E_{\sigma_i} f_i^2\ge c_1$ with $c_1>0$ independent of $\eta$.
+This contradicts \eqref{small} for sufficiently small fixed
+$\eta$. We have proved \eqref{target} by summing the
+increments, and thus Theorem~\ref{criterion}.
+
+\section{Applications}
+
+\begin{corollary}\label{weights}
+For $M\ge1$, arbitrary $p_l=(t_l,y_l,z_l)\in[0,1)^3$
+and real $w_l$,
+\[
+  \Delta_{\mathcal Q}(x)=
+       \sum_{l=1}^M w_l\one_{\{p_l\in[0,x)\}}-x_1x_2x_3
+       \quad\text{satisfies}\quad
+ \|\Delta_{\mathcal Q}\|_\infty
+       \ge c M^{-1}(\log(2+M))^{3/2}.
+\]
+No normalization, positivity or separation is assumed.
+\end{corollary}
+\begin{proof}
+Take $G=M\Delta_{\mathcal Q}$ and
+$n=\lceil\log_2 M\rceil+2$. Designate the empty boxes.
+At least three quarters are empty at each shape, so
+$\sum_i\int d_i\ge3m/8$. For any such box and $j\ge i$,
+no node contributes a mixed difference to $A_j$ on $R$.
+Indeed a nonzero time factor requires $t_l$ in the interior of
+$I_j(t)\subset I_i(t)$, and a nonzero spatial difference
+requires $(y_l,z_l)$ between the endpoints in $R$.
+The volume term gives exactly
+\[
+       \Delta A_j=-\tfrac14 M2^{-j}
+                   (y_+-y_-)(z_+-z_-).
+\]
+Thus one can take $a=1$, $K=1$, $\rho=1/128$ and negative
+sign, since $1/8\le M2^{-n}\le1/4$.
+Apply the theorem and bound the difference of expectations by
+$2\|G\|_\infty$. For bounded $M$ the same conclusion with an
+adjusted constant follows from an empty box and the alternating
+difference of $G$ at its eight corners (or take interior
+endpoints approaching the boundaries).
+\end{proof}
+
+For a dyadic interval let $h_I$ be the child sign on $I$ and
+zero elsewhere. Write $h_B$ for its threefold tensor product
+on a box $B$.
+\begin{corollary}\label{signed}
+Let $G=\sum_{|B|\ge2^{-n}}c_B h_B$ with real coefficients.
+If $|c_B|\ge1$ on at least a fixed fraction $\gamma>0$
+of the boxes of volume $2^{-n}$, then
+\[
+                   \|G\|_\infty\ge c_\gamma(n+1)^{3/2}.
+\]
+In particular this holds for arbitrary signs at that volume.
+\end{corollary}
+\begin{proof}
+Designate these boxes so $\sum_i\int d_i\ge\gamma m/2$.
+Taking $A_j$ selects just the terms with time interval $I_j(t)$.
+For the mixed difference on $R$ the two spatial depths
+must be at least $r,b$ respectively. If $j\ge i$ this forces
+$j=i$ and exactly the given box. Thus
+$a=|c_B|$, $K=\rho=4$ and $s_{I,R}=\operatorname{sgn} c_B$
+work. For bounded $m$ use orthogonality to recover one
+coefficient of size at least one.
+\end{proof}
+
+The order for the full sign class is sharp, for independent
+fair signs on the shell alone. At a fixed point the sum has
+$m(m+1)/2$ independent signs. The union bound on $2^{3m}$
+dyadic cells of side $2^{-m}$ and Hoeffding's inequality give
+a choice with supremum $O(m^{3/2})$.
+
+\paragraph{Relation to earlier work.}
+The comparison is with N.~Wengiel, \emph{Low Moments, Small
+Balls and Star Discrepancy}, arXiv:2611.24934v1, Theorem~1.5(i),
+Corollaries~1.3 and 9.2, and Sections 7 and 9.4. The equal-weight
+case of Corollary~\ref{weights} is already Theorem~1.5(i).
+The use of a time tilt and hyperbolic secant marks in the
+opposite order draws on the three-dimensional method of
+Section 7 of that paper.
+The correction \eqref{orth} lets us use empty parents throughout
+without inferring a lower bound on a nonzero mass. In the
+Haar application the two ranges of $a$ use different suffixes.
+Corollary~\ref{signed} alone does not control arbitrary
+coefficient lists in terms of their shell $\ell^1$ norm.
+\end{document}

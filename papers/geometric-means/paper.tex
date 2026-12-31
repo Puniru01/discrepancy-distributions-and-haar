@@ -1,0 +1,378 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{graphicx,xcolor,fancyhdr}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ii}{\mathrm i}
+\title{Characteristic Functions and Geometric Means of Discrepancy in Dimensions Two and Three}
+
+\definecolor{Ocean}{HTML}{006763}
+\definecolor{Slate}{HTML}{22364B}
+\usepackage[unicode,bookmarks=false,colorlinks=true,linkcolor=Ocean,citecolor=Ocean,urlcolor=Ocean]{hyperref}
+\hypersetup{pdfauthor={Puniru},pdftitle={Characteristic Functions and Geometric Means of Discrepancy in Dimensions Two and Three},pdfsubject={AIM 536 / B3 / Working paper}}
+\author{Puniru}
+\date{Version 1.0}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{Ocean}\bfseries AIM 536\quad / \quad B3}
+\fancyhead[R]{\sffamily\small\color{Slate}Working paper}
+\fancyfoot[L]{\sffamily\footnotesize\color{Slate}Puniru\quad / \quad v1.0}
+\fancyfoot[R]{\sffamily\small\bfseries\color{Ocean}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{empty}
+\noindent{\sffamily\small\bfseries\color{Ocean}AIM 536\quad / \quad B3\hfill DISTRIBUTIONS AND HAAR\par}
+\vspace{3pt}\noindent{\color{Ocean}\rule{\linewidth}{1.15pt}\par}
+\vspace{12pt}
+{\raggedright\color{Slate}\LARGE\bfseries\@title\par}
+\vspace{11pt}
+{\noindent\sffamily\color{Slate}\bfseries\@author\hfill\normalfont\sffamily\small Working paper\quad / \quad\@date\par}
+\vspace{10pt}}
+\makeatother
+\allowdisplaybreaks[2]
+\raggedbottom
+\tolerance=2600
+\emergencystretch=4em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In dimensions two and three we prove polynomial decay of
+the characteristic function at the Roth scale, uniformly
+over all numbers and locations of sites, all real weights,
+and arbitrary lower-dimensional additions. In particular
+the geometric mean has the full Roth lower bound, with
+the same estimate for every translate. In higher dimensions
+the argument yields a geometric mean at least logarithmic
+in the number of sites. The key step in three dimensions
+is an expansion of the spatial Haar coefficient of the
+phase difference of two time sections. Its term without
+the volume phase is a product, which can be summed using
+two one-dimensional Bessel bounds.
+\end{abstract}
+
+\section{Results}
+
+Let $d\ge2$. Use Lebesgue probability, $N\ge1$,
+$h=\log(2+N)$ and
+\[
+ G(x)=\sum_{l=1}^N b_l\one_{\{z_l<x\}}
+                 -N\prod_{a=1}^d x_a+\sum_{a=1}^d V_a(x_{\widehat a}),
+ \qquad \chi_d(\tau)=\int e^{\ii\tau G}.
+\]
+The $z_l\in[0,1)^d$ may repeat, comparison is strict
+in all coordinates, the $b_l$ are arbitrary real
+numbers, and each $V_a$ is real measurable, finite almost
+everywhere and independent of axis $a$. Set
+\[
+   R_d=h^{\min((d-1)/2,1)},\qquad
+   \gamma_d=\tfrac18\,2^{-(d-3)_+}.
+\]
+
+\begin{theorem}\label{thm}
+For $d=2,3$,
+\begin{equation}\label{strong}
+     |\chi_d(\tau)|\le C\,(\min(1,|\tau|) R_d)^{-1/4}
+                         \qquad(\tau\ne0).
+\end{equation}
+For all fixed $d\ge2$,
+\begin{equation}\label{all}
+     |\chi_d(\tau)|\le C_d (|\tau| R_d)^{-\gamma_d}
+                         \qquad(\tau\ne0).
+\end{equation}
+Consequently for every real $u$ and $v>0$,
+\begin{equation}\label{anti}
+   \PP\{|G-u|\le v\}\le C_d (v/R_d)^{\gamma_d},\qquad
+   \exp\left(\int\log|G-u|\right)\ge c_d R_d .
+\end{equation}
+The logarithmic integral may be $+\infty$.
+\end{theorem}
+
+For $d=2,3$ this answers the uniformity question in
+\cite[Remark 3.14]{W} in those dimensions: by Jensen the
+$L^q$ lower bound holds with a common positive constant
+for all $q>0$. The exponent in the geometric mean is
+sharp there already for ordinary sets, by the fixed-order
+$L^2$ upper bound recalled in \cite[Section 1]{W}.
+For $d\ge4$ we do not obtain the full power $(d-1)/2$
+in the geometric mean. We make no optimality claim for
+the exponent of the characteristic function.
+
+We compare phases on pairs of sections. The key point is to
+retain the squared absolute value of the local mean in the signal,
+even when the global phase has small average. All statements
+about sections of measurable representatives hold almost
+everywhere, as provided by Fubini's theorem.
+
+\section{One-dimensional estimates}
+
+For a dyadic interval $I$ write $u_I(x)=(x-\inf I)/|I|$
+and $\epsilon_I=\operatorname{sgn}(u_I-1/2)$ on $I$,
+using the right sign at equality. For a function $a$
+on $[0,1)$ let $T_{i,a}$ replace a function $f$ on each
+depth-$i$ interval $I$ by the constant
+\[
+           \E_{x\in I} a(u_I(x)) f(x).
+\]
+Here and below averages on intervals and rectangles
+use normalized length or volume. For the three functions
+\[
+   a(u)=\epsilon(u),\qquad u-1/2,\qquad
+        u\epsilon(u)-1/4,\qquad \epsilon(u)=\epsilon_{[0,1)}(u),
+\]
+all with mean zero, one has
+\begin{equation}\label{bessel}
+              \sum_{i\ge0}\|T_{i,a} f\|_2^2\le C\|f\|_2^2 .
+\end{equation}
+Indeed if $E_j$ averages on depth-$j$ intervals, expand
+$a=\sum_{\ell\ge0} (E_{\ell+1}-E_\ell)a$. The summands
+have supremum at most $C2^{-\ell}$ by piecewise linearity
+on halves. The lift of the $\ell$-th summand to each $I$
+pairs only with $(E_{i+\ell+1}-E_{i+\ell}) f$ there.
+Use Cauchy--Schwarz on each interval, orthogonality
+in $i$ for fixed $\ell$, and the triangle inequality
+over $\ell$. The same proof works in one coordinate
+with other variables kept fixed.
+
+\section{The two-section comparison}
+
+Let $d=s+1$ with $s=1$ or $2$ and use coordinates
+$(t,x)$ with $s$ spatial coordinates. By conjugation
+suppose $\tau>0$. Choose any integer
+$n\ge\lceil\log_2 N\rceil+2$ with
+\[
+         \rho=N2^{-n},\qquad w=\tau\rho\le1 .
+\]
+Use $0\le i\le\lfloor n/2\rfloor$ and all spatial
+depth tuples $r$ of total $n-i$. Write
+\[
+       L_i=\binom{n-i+s-1}{s-1}\asymp n^{s-1},\qquad
+       L=\sum_i L_i\asymp n^s .
+\]
+On a depth-$i$ time interval $I$ mark a box $Q$ of
+spatial shape $r$ if $I\times Q$ contains no site.
+Write $m_{Ir}$ for the indicator of this union of $Q$
+and $H_r$ for the product of spatial child signs at
+depths $r$. For each $i,r$ the total missing volume
+averaged over $I$ is at most $\rho$.
+
+Define $U(t,x)=e^{\ii\tau G(t,x)}$. For two times
+$t,t'\in I$ put
+\[
+ V(x)=U(t,x)\overline{U(t',x)},\quad
+       D=u_I(t)-u_I(t'),\qquad \theta=wD .
+\]
+Symbols $V,D,\theta$ here depend on the two times.
+On a marked $Q$ use relative coordinates $y_a$ on
+its sides, running from zero to one. Then
+\begin{equation}\label{factor}
+   V=A(y)e^{-\ii\theta\prod_a y_a},\qquad
+    A(y)=
+     \begin{cases}
+        \text{a constant of modulus one},&s=1,\\
+        a_1(y_1)a_2(y_2),\quad |a_1|=|a_2|=1,&s=2 .
+     \end{cases}
+\end{equation}
+Indeed atoms outside the time interval cancel or do
+not contribute, and every site inside it is outside
+$Q$ in some spatial coordinate. The addition missing
+time cancels. All other additions and all terms from
+expanding the volume except its full local product
+omit a spatial coordinate. This proves \eqref{factor}
+almost everywhere, with arbitrary choices on null sets.
+
+With subscripts $Q$ denoting normalized averages we claim
+\begin{equation}\label{local}
+   (V H_r)_Q=-\ii\theta 4^{-s}V_Q+e_{IrQ}(t,t'),
+\end{equation}
+where the errors for each fixed $I,t,t'$ satisfy
+\begin{equation}\label{sumerr}
+  \sum_{r,Q\ {\rm marked}} |Q|\,|e_{IrQ}|
+      \le
+      \begin{cases}
+        C w^2,&s=1,\\
+        C(1+w\sqrt n+n w^2),&s=2 .
+      \end{cases}
+\end{equation}
+For $s=1$ expand the exponential to first order and use
+$|V-A|\le w$ and $\int_0^1 y\epsilon(y)\,dy=1/4$.
+For $s=2$ on each such $Q$ put
+\[
+    M_a=\int_0^1 a_a(y)\,dy,\quad
+    B_a=\int_0^1 \epsilon(y)a_a(y)\,dy,\quad
+    C_a=\int_0^1(y\epsilon(y)-1/4)a_a(y)\,dy
+                       \quad(a=1,2).
+\]
+Expansion of the exponential gives
+\[
+   (V H_r)_Q=B_1B_2
+       -\ii\theta(M_1/4+C_1)(M_2/4+C_2)+O(w^2).
+\]
+Since $|M_1M_2-V_Q|\le w$, it suffices to sum the
+absolute values of $B_1B_2$, $w(|C_1|+|C_2|)$ and $w^2$.
+
+For each $a$ the $B_a$ term equals in modulus the
+one-axis coefficient of $A$ at depth $r_a$ with the
+other coordinate held fixed. Its modulus is therefore
+bounded on $Q$ by $|T_{r_a,\epsilon}^{a}V|+w$.
+The same holds for $C_a$ with $u\epsilon(u)-1/4$
+as kernel and error $Cw$. For each axis all corresponding
+$r_a$ are distinct over the shapes at this fixed time
+depth. The function $V$ on the whole square is common
+to all these tests. Thus \eqref{bessel} and integration
+give
+\[
+ \sum_{r,Q\ {\rm marked}}|Q|
+      (|B_1|^2+|B_2|^2+|C_1|^2+|C_2|^2)\le C(1+n w^2).
+\]
+Use $2|B_1B_2|\le |B_1|^2+|B_2|^2$ and Cauchy--Schwarz
+for the $C_a$ terms to obtain \eqref{sumerr}.
+
+\section{Retaining the average phase}
+
+For each $i$ write $\E_I$ for the average over all time
+intervals of depth $i$ with weights $|I|$, and use
+conditionally independent uniform $t,t'$ in $I$. Consider
+\[
+   P=\sum_i\E_I\,\E_{t,t'\in I}
+     \epsilon_I(t)\int V(x)\sum_r m_{Ir}(x)H_r(x)\,dx .
+\]
+Integrating in the two times, the time factor involving
+$V$ becomes
+\[
+        \E_{t\in I}(\epsilon_I U)(t,x)\,
+                     \overline{\E_{t\in I}U(t,x)} .
+\]
+The second factor has modulus at most one and the
+first has sum of squared $L^2$ norms, averaged over $I$
+and summed in $i$, at most one by orthogonality.
+The $m_{Ir} H_r$ for each fixed $I$ belong to distinct
+spatial Haar blocks and have squared norms at most one.
+Cauchy--Schwarz thus gives
+\begin{equation}\label{upper}
+                              |P|\le\sqrt L .
+\end{equation}
+
+Use \eqref{local} in $P$ and extend the main term to
+all boxes, at total cost at most $w\rho L$. Then
+\begin{align}
+ P &=-\ii 4^{-s}w\sum_i L_i\E_I\int K_I(x)\,dx
+       + O\left(\sqrt L+w L(n^{-1/2}+w+\rho)\right),\label{p}\\
+ K_I(x)&=\E_{t,t'\in I}
+         \epsilon_I(t)(u_I(t)-u_I(t'))U(t,x)\overline{U(t',x)} .
+                                                        \notag
+\end{align}
+Indeed the first contribution $O(n)$ from summing
+the constant in \eqref{sumerr} occurs only for $s=2$,
+when $\sqrt L\asymp n$.
+
+Write $M_I=\E_{t\in I}U$. By independence,
+\[
+   K_I=\left(\tfrac14 M_I+
+      \E_{t\in I}[(u_I\epsilon_I-1/4)U]\right)\overline{M_I}
+        - \E_{t\in I}[\epsilon_I U]\,
+                      \overline{\E_{t\in I}[u_I U]} .
+\]
+By \eqref{bessel}, boundedness of the other factors
+and Cauchy--Schwarz,
+\[
+     \sum_i L_i\E_I\int |K_I-|M_I|^2/4|\,dx
+                                  \le C L/\sqrt n .
+\]
+Here $\sum_i L_i^2\ll L^2/n$. In addition
+$\E_I\int |M_I|^2\ge|\chi_d(\tau)|^2$ at each $i$.
+Taking the imaginary part in \eqref{p} and applying
+\eqref{upper} proves
+\begin{equation}\label{cost}
+ |\chi_d(\tau)|^2\le C\left((w\sqrt L)^{-1}
+                                 +n^{-1/2}+w+\rho\right).
+\end{equation}
+
+Let $b=\min(1,\tau)$, $R=R_d=h^{s/2}$. If $bR\le1$
+the assertion \eqref{strong} is immediate. Otherwise
+choose $n$ by rounding up so that
+\[
+      \frac{(bR)^{-1/2}}{8\max(1,\tau)}
+      <\rho=N2^{-n}\le\frac{(bR)^{-1/2}}{4\max(1,\tau)} .
+\]
+Then $n\ge\lceil\log_2 N\rceil+2$, $w\le1$, and
+$w\sqrt L\gtrsim wR\gtrsim\sqrt{bR}$.
+Since $s\le2$ we have $n^{-1/2}\lesssim(bR)^{-1/2}$
+as well. Thus \eqref{cost} proves \eqref{strong}.
+
+\section{High frequencies, further dimensions and intervals}
+
+First consider $d=2,3$. We always have
+\begin{equation}\label{high}
+                  |\chi_d(\tau)|\le C |\tau|^{-1/4}.
+\end{equation}
+To see this, for functions $f_a$ bounded by one in
+modulus the integral of
+\[
+       e^{\ii t\prod x_j}\,\prod_a f_a(x_{\widehat a})
+\]
+over the unit cube is $O(|t|^{-1/2})$ in dimension
+two by Cauchy--Schwarz and Plancherel with the change
+of frequency $x\mapsto tx$. In dimension three remove
+$f_3$ by Cauchy--Schwarz in the first two variables.
+The squared bound uses two third coordinates $z,z'$
+and the two-dimensional integral with parameter $t(z-z')$,
+giving $O(|t|^{-1/2})$ for the square since
+$|z-z'|^{-1/2}$ is integrable. Thus the exponent $1/4$
+works for both dimensions by the trivial bound for
+$|t|<1$.
+
+Partition the first coordinate at all first site
+coordinates. On each interval of length $\ell>0$
+the atomic part omits that coordinate almost everywhere.
+Rescale the interval to unit length, absorbing the
+constant-endpoint term from the volume phase in a
+missing-coordinate factor. We get a contribution of
+size at most $C\ell (|\tau| N\ell)^{-1/4}$. There are
+at most $N+1$ intervals. Summation by concavity proves
+\eqref{high}. For $|\tau|>1$ use the geometric mean of
+\eqref{high} and \eqref{strong}. For $|\tau|\le1$ use
+\eqref{strong} and the trivial bound. This proves
+\eqref{all} for $d=2,3$.
+
+To go from $d-1\ge3$ to $d$, use Cauchy--Schwarz in
+the first $d-1$ variables and introduce two last
+coordinates $z,z'$ as above. The difference of $G$
+at these last coordinates, divided by $z-z'$,
+has exactly the stipulated form in dimension $d-1$
+with the same $N$. Each atom receives a new real
+weight, possibly zero, with the remaining site
+coordinates unchanged. The addition missing the
+last coordinate cancels, and the other additions
+still omit a coordinate. Therefore
+\[
+  |\chi_d(\tau)|^2\le C_{d-1} (|\tau|h)^{-\gamma_{d-1}}
+     \int_0^1\int_0^1 |z-z'|^{-\gamma_{d-1}}\,dz\,dz' .
+\]
+This proves \eqref{all} by induction.
+
+Finally the indicator of $[-1,1]$ is bounded by
+$e^{1/2}e^{-x^2/2}$. Use this majorant at $(G-u)/v$,
+Fourier inversion of the Gaussian and \eqref{all}.
+Bounding the integral by
+\[
+       C_d (v/R_d)^{\gamma_d}
+              \int_{\mathbb R}e^{-t^2/2}|t|^{-\gamma_d}\,dt
+\]
+gives the probability assertion. In particular
+$\int (\log(|G-u|/R_d))_-\le C_d/\gamma_d$
+by integration of the tail. This gives the geometric
+mean assertion and completes Theorem~\ref{thm}.
+
+\begin{thebibliography}{1}
+\bibitem{W} N. Wengiel, \emph{Low Moments, Small Balls
+and Star Discrepancy}, arXiv:2611.24934v1.
+\end{thebibliography}
+\end{document}

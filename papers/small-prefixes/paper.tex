@@ -1,0 +1,501 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{graphicx,xcolor,fancyhdr}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+
+\title{Counting All Small-Discrepancy Prefixes of a Planar Sequence}
+
+\definecolor{Ocean}{HTML}{006763}
+\definecolor{Slate}{HTML}{22364B}
+\usepackage[unicode,bookmarks=false,colorlinks=true,linkcolor=Ocean,citecolor=Ocean,urlcolor=Ocean]{hyperref}
+\hypersetup{pdfauthor={Puniru},pdftitle={Counting All Small-Discrepancy Prefixes of a Planar Sequence},pdfsubject={AIM 536 / B4 / Working paper}}
+\author{Puniru}
+\date{Version 1.0}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{Ocean}\bfseries AIM 536\quad / \quad B4}
+\fancyhead[R]{\sffamily\small\color{Slate}Working paper}
+\fancyfoot[L]{\sffamily\footnotesize\color{Slate}Puniru\quad / \quad v1.0}
+\fancyfoot[R]{\sffamily\small\bfseries\color{Ocean}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{empty}
+\noindent{\sffamily\small\bfseries\color{Ocean}AIM 536\quad / \quad B4\hfill DISTRIBUTIONS AND HAAR\par}
+\vspace{3pt}\noindent{\color{Ocean}\rule{\linewidth}{1.15pt}\par}
+\vspace{12pt}
+{\raggedright\color{Slate}\LARGE\bfseries\@title\par}
+\vspace{11pt}
+{\noindent\sffamily\color{Slate}\bfseries\@author\hfill\normalfont\sffamily\small Working paper\quad / \quad\@date\par}
+\vspace{10pt}}
+\makeatother
+\allowdisplaybreaks[2]
+\raggedbottom
+\tolerance=2600
+\emergencystretch=4em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We bound the total number of prefixes of an infinite planar sequence
+whose unnormalized discrepancy has $L^p$ norm at most $B$.
+Uniformly for $1\le p\le\infty$, the largest possible logarithm
+of one plus this count has order $\max(B^{2/3},B/\sqrt p)$.
+One sequence of distinct sites realizes all the lower bounds.
+The upper count follows from two-sided integrated tail estimates
+outside a single exceptional set of prefix lengths. The proof
+extracts a separated binary tree from arbitrary prefix lengths
+and distinguishes the number of branch decisions from the
+number of spatial scales tested at each decision.
+\end{abstract}
+
+\section{Statements}
+
+For planar sites $z_l\in[0,1)^2$ define, on $[0,1)^2$,
+\[
+     G_j(x)=F(x)+\sum_{l=1}^j b_l\one_{\{z_l\in[0,x)\}}
+                    -jx_1x_2+V_j(x) .
+\]
+Here $F$ is any fixed bounded measurable function, the
+sites may repeat, the increments $b_l$ are arbitrary
+real numbers, and $V_j$ is any finite sum of bounded
+measurable functions each omitting at least one coordinate.
+The reference volume is multiplied by $j$ for every choice of
+increments. Write $D_j$ in the ordinary case $b_l=1$,
+$F=V_j=0$. All norms are Lebesgue norms including the
+essential supremum. We call a positive prefix length $j$ a date.
+All constants below are independent of the sites, increments,
+dates, $F$ and $V_j$. All logarithms are natural unless a base
+is indicated.
+
+\begin{theorem}\label{main}
+There are absolute constants $c,C>0$ such that for all sufficiently
+large real $a$ there are fewer
+than $e^a$ positive integers $j$ for which the following
+conclusion fails. Simultaneously for $1\le p\le\infty$,
+\begin{equation}\label{planar}
+       \|G_j\|_p\ge c a\sqrt{\min(p,a)} .
+\end{equation}
+In fact, writing $Y_j=G_j-\int G_j$, one has for both
+signs simultaneously and all $1\le v\le a$
+\begin{equation}\label{excess}
+       \int(\pm Y_j-c a\sqrt v)_+
+                   \ge c a\sqrt v\exp(-C v).
+\end{equation}
+
+\end{theorem}
+
+\begin{corollary}\label{count}
+For large $B$, uniformly in $1\le p\le\infty$,
+\[
+ \sup_{(z_l)}\log\big(1+\#\{j\ge1:\|D_j\|_p\le B\}\big)
+                         \asymp\max(B^{2/3},B/\sqrt p)
+\]
+for ordinary planar sequences. A single sequence of distinct
+sites realizes the lower estimates for all large $B$ and all $p$.
+Here $B/\sqrt\infty=0$.
+\end{corollary}
+
+A bound on the largest discrepancy among the first $M$ prefixes
+leaves open the possibility of many small values far apart.
+Theorem~\ref{main} controls exceptions across the entire sequence.
+For example, at $a=\varepsilon\log M$ there are fewer than
+$M^\varepsilon$ exceptions among any $M$ dates, regardless of
+their diameter, for fixed $0<\varepsilon<1$ and large $M$.
+
+We adapt the proof of \cite[Theorem~1.1]{B1} and the bounded
+density construction in the proof of \cite[Theorem~1.1]{A21}.
+The number of active time levels can be much smaller than the
+number of available spatial depth pairs, so a direct use of the
+box-density hypothesis of the first theorem would lose uniformity.
+Sections~2--3 select a tree and assign its branches to binary
+digits. Section~4 gives the two-parameter estimate, including
+trees with a single branch decision. Section~5 obtains a common
+exceptional set and uses \cite[Theorem~1.1]{A2} for the reverse count.
+
+\section{Extracting separated binary trees}
+
+Let $\mathcal A$ be any finite set of distinct positive
+integers of cardinality $L$. For each power of two
+$R=1,2,4,\ldots$ let $N_R$ be the greatest size of a
+subset inside one half-open interval of length $2^{2R}$,
+with mutual distances at least $2^R$.
+Then
+\begin{equation}\label{product}
+                       L\le2\prod_R N_R .
+\end{equation}
+Indeed a half-open interval of length $2^{2R}$ needs
+at most $N_R$ half-open intervals of length $2^R$ to
+cover its members. Start the first at the least member
+and each next at the least still uncovered. Iterate
+from a large enough power down to one. The last intervals
+contain at most two integers each. Eventually $N_R=1$.
+
+Take a maximizing subset for $N_R$. A separated binary
+tree of height $k$ consists of $2^k$ distinct leaves from
+this subset. At every internal node of leaf diameter $D$
+the leaves of the left child precede those of the right,
+the gap is at least $D/8$, and each child's diameter is
+at most $D/4$. Height zero is allowed.
+Let $k_R$ be the maximum height in the chosen subset.
+Then $k_R\le R$ since $N_R\le2^R$, and
+\begin{equation}\label{tree}
+       \log N_R\le C k_R\log(eR/k_R),
+\end{equation}
+with right side zero for $k_R=0$.
+
+Here are details. With minimum spacing $g$, diameter
+strictly less than $g2^q$, and no tree of height $k+1$,
+a finite set has size at most
+$\sum_{j=0}^k\binom qj32^j$. This holds for $q=0$
+and for $k=0$. Otherwise divide the actual diameter $D$
+of a nonsingleton set into 32 equal bins, assigning
+common endpoints consistently. Bins containing trees of
+height $k$ are contained in at most five consecutive bins.
+Indeed if their indices differ by at least five, the gap
+between the two trees is at least $D/8$. The diameter of
+their union is between $D/8$ and $D$, and each tree has
+diameter at most $D/32$, as required to join them.
+Group all the high bins together and treat each remaining
+bin separately. The group has diameter at most $5D/32$,
+and the remaining bins have no tree of height $k$.
+Thus the induction at $(q-1,k)$ plus at most 32 copies
+at $(q-1,k-1)$ proves the binomial bound.
+For $g=2^R$, $q=R$ and $k=k_R\ge1$, use $x=k/(32R)$
+to bound the sum by $x^{-k}(1+32x)^R\le(32eR/k)^k$.
+This proves \eqref{tree}.
+
+For $L\ge3$ set $A=\max_R k_R^{4/5}R^{1/5}$.
+Then
+\begin{equation}\label{A}
+               \log L\ll A .
+\end{equation}
+For $R\le A$ sum the bound $R\log 2$ geometrically.
+For $R>A$ use $x\log(e/x)\le C x^{9/10}$ on $[0,1]$
+and $k_R/R\le(A/R)^{5/4}$ in \eqref{tree}.
+This gives $C R(A/R)^{9/8}$, also summable for total
+$O(A)$. Apply \eqref{product}. Fix a maximizing $R$
+and put $k=k_R$. Thus
+\begin{equation}\label{key}
+       1\le k\le A\le R,\qquad k=A^{5/4} R^{-1/4}.
+\end{equation}
+
+\section{A padded clock}
+
+Use the separated tree of height $k$ and put $m=2R$,
+$M=2^m$, $n=m+3$. We will use $M$ as a scale even
+when the dates are much larger. Place the branch
+of each internal node of diameter $D$ at bit number
+$i+1$ of a uniform binary word, where
+\[
+                    i=m-\lceil\log_2 D\rceil .
+\]
+Thus $0\le i\le R$ and
+$M2^{-i-1}< D\le M2^{-i}$. Positions increase strictly
+down each path, by the diameter reduction. Starting
+at the root, skip all bits before the indicated bit,
+use it to choose left or right, and continue this rule
+to a leaf, ignoring all other bits. This gives a function
+$J(t)$ with values in $\mathcal A$, using the first
+$m$ bits of a Lebesgue variable $t$.
+
+A dyadic time interval $I$ of depth $i$ is active when
+the next bit is used. This is known on its prefix.
+Each path has exactly $k$ active intervals. The values
+of $J$ on any depth-$i$ interval differ by at most
+$M2^{-i}$, since their next branching position, if any,
+is at least $i+1$. Write $\epsilon_i$ for the next bit sign (right positive)
+and $A_I(f)=|I|^{-1}\int_I\epsilon_i(t)f(t)\,dt$.
+The difference of the two child means is at least $D/8$ on an
+active interval. Therefore
+\[
+ A_I(J)\ge D/16\ge M2^{-i}/32
+                   \qquad (I\text{ active}).
+\]
+On an inactive interval $A_I(f(J))=0$ for any function
+$f$, since the unused bit is ignored in all subsequent
+decisions.
+
+\section{A planar estimate with two scale parameters}
+
+Use either choice
+$G(t,x)=\pm Y_{J(t)}(x)$. At depth $0\le i<m$ use
+$A_i=A_{I_i(t)}(G)$, where $I_i(t)$ is the half-open dyadic
+time interval of depth $i$ containing $t$.
+At an active $I$ and each of the $R$ spatial depth
+pairs
+\[
+                 (r,n-i-r),\qquad 0\le r<R,
+\]
+designate the rectangles empty of all sites with
+$\min_I J<l\le\max_I J$. At least $7/8$ by area are
+empty for each pair. Put $d_i$ equal to the fraction
+of these $R$ shapes designated at the current point,
+and zero on inactive intervals. For such a designated
+rectangle the spatial differences
+$\Delta A_j=A_j(+,+)-A_j(+,-)-A_j(-,+)+A_j(-,-)$ at $t\in I$,
+$j\ge i$, are exactly
+\[
+           \mp A_{I_j(t)}(J)
+               (x_{1,+}-x_{1,-})(x_{2,+}-x_{2,-}).
+\]
+Indeed all terms of $F$ cancel in the time coefficient
+and all additive terms cancel in the mixed difference.
+The same list of excluded sites suffices at descendants.
+Thus the absolute value at $j=i$ and the sum of
+absolute values at $j>i$ are bounded by one, since
+$M2^{-n}=1/8$. At $j=i$ with endpoints in the extreme
+quarters, the magnitude is at least $1/1024$ with
+fixed sign. These are the local mixed-difference conditions
+of \cite[Theorem~1.1]{B1} with amplitude one.
+
+\subsection{The fixed-path estimate}
+
+Let $\lambda=R^{-1/2}$. On any active interval allow
+\[
+                    f_i=\lambda A_i+P_i
+\]
+where $P_i$ is in the span of spatial dyadic rectangle
+indicators of depth sum at most $n-i$, separately on
+that prefix. Set $f_i=P_i=0$ on inactive intervals.
+Write $g_i=\eta(1-d_i)$ at active intervals and zero
+elsewhere, $\psi(u)=\log(\sinh(u)/u)$ with $\psi(0)=0$.
+For a sufficiently small absolute $\eta>0$ and every
+fixed time path,
+\begin{equation}\label{path}
+       -\log\int\exp\{-\textstyle\sum_i(g_i+\psi(f_i))\}\,dx
+                                            \ge\eta k/2 .
+\end{equation}
+We verify the adaptation of \cite[Sections~3--4]{B1} to
+the two parameters $k,R$.
+
+Denote the left side by $H_*$ and suppose $H_*<\eta k/2$.
+Use the consecutive normalized spatial laws $\sigma_i$
+with densities proportional to the exponentials of
+the negative suffix sums starting at $i$. The increments
+$\kappa_i=\log(Z_{i+1}/Z_i)$ of logarithms of their
+normalizers vanish at inactive steps and sum to $H_*$.
+Choose an active step with $\kappa_i<\eta/2$.
+Since $\E_{\sigma_i}e^{g_i+\psi(f_i)}=e^{\kappa_i}$, Jensen's
+inequality and $e^{\psi(z)}\ge1+z^2/6$ give
+\[
+               \E_{\sigma_i} d_i>1/2,\qquad
+               \E_{\sigma_i} f_i^2\le 6(e^{\kappa_i}-1)\ll\eta .
+\]
+
+We spell out how the conditional comparisons in
+\cite[eqs.~(7)--(8)]{B1} apply. Use the suffix starting at $i$.
+On each designated rectangle at this row all $P_j,g_j$ for $j\ge i$
+are additive in the two spatial variables $y,z$. Indeed a rectangle
+of total depth at most $n-i$ cannot cut its interior on both axes.
+Subtract values on two generic coordinate lines to write
+$f_j=u_j(y)-v_j(z)+e_j(y,z)$. The mixed differences above give
+$\sum_{j\ge i}|e_j|\le2\lambda$ almost everywhere.
+
+Under $\sigma_i$, given the point, add independent marks $T_j$
+for $j\ge i$ with densities
+\[
+  \frac{e^{\psi(f_j)}}{2\cosh(t)\cosh(t-f_j)} .
+\]
+In either system of coordinates $T$ or $T'=T-f$, the joint
+relative entropy with respect to uniform space and independent
+marks of density $1/(2\cosh^2 t)$ is at most $H_*$. Indeed,
+reflection about $f_j/2$ gives conditional entropy $\psi(f_j)$,
+canceling that part of the log density of $\sigma_i$.
+On each designated rectangle shift the marks to $T+v(z)$ or
+$T'+u(y)$ respectively. Dropping the errors $e_j$ gives the same
+reference density in both cases, a product in $y,z$ conditional
+on the shifted marks. The derivative of $\log\cosh$ has modulus
+at most one. Thus the logarithm of the unnormalized density
+ratio has modulus at most $2\lambda$, and normalized conditional
+ratios are bounded by $e^{4\lambda}$ in both directions.
+
+Call the state regular if both extreme quarters on each axis
+have conditional reference probability at least $e^{-4}/8$.
+Failure for the first axis gives a quarter of conditional
+probability below $1/8$ given $z,T$ and the first $r$ bits
+of $y$. The second axis uses $y,T'$ and the first $n-i-r$
+bits of $z$. In each chart the tested two-bit labels cover
+each bit at most twice, because the depths on each axis are
+distinct. By the entropy chain rule and Pinsker's inequality,
+the irregular reference probabilities summed with the actual
+parent masses are $O(H_*)=O(\eta R)$, as in \cite[eq.~(8)]{B1}.
+Here $k\le R$ is sufficient.
+
+It follows that the regular designated mass summed over
+the $R$ shapes is at least $R/4$, for small enough $\eta$.
+On each such state the two extreme quarters on each axis
+have reference probabilities bounded below by an absolute
+constant. For clarity, if $\alpha,\gamma$ are the two reference
+laws conditional on the marks and $J_\pm,L_\pm$ the extreme
+quarters, the score on a regular state is the product
+\[
+  \big(\one_{J_+}(y)\alpha(J_-)-\one_{J_-}(y)\alpha(J_+)\big)
+  \big(\one_{L_+}(z)\gamma(L_-)-\one_{L_-}(z)\gamma(L_+)\big)
+\]
+times the designated sign. Use zero elsewhere. The correction
+multiplies this score in the first chart by the unnormalized
+reference density divided by the actual density, both before
+normalization on the rectangle. The four-corner calculation in \cite[eqs.~(11)--(12)]{B1} therefore
+pairs $f_i$ against the sum of the corrected scores with
+gain at least $c\lambda R$. Indeed the amplitude divisor
+there is one and the mixed difference has magnitude at
+least $\lambda/1024$ with the designated sign.
+The sum has $L^2$ norm at most $2\sqrt R+C\lambda R$
+in the marked law. More explicitly, the scores before ratio
+correction use only the next two bits of $y$ given $z,T$ and
+the first $r$ bits of $y$. Subtracting their projections onto
+the latter conditioning information makes them orthogonal on
+each parity of $r$. The ratio correction costs $O(\lambda)$
+per score in supremum norm and restores zero conditional
+mean, so the subtracted projections also cost $O(\lambda)$ each.
+This yields $\E_{\sigma_i}f_i^2\ge c'>0$, a contradiction
+for sufficiently small fixed $\eta$. This proves
+\eqref{path} for every $k\ge1$. The only use of $k$
+in controlling the $R$ spatial tests was $k\le R$.
+
+\subsection{Bounded densities and signed tails}
+
+For any real $v\ge1$ take $u=\min(v,k)$,
+$\beta=c_0\sqrt{u/k}$ and $D_*=\exp(C_0u)$.
+Adapt the proof of \cite[Theorem~1.1, Section~2]{A21} with
+$P^{(0)}=1$, freezing multiplier
+$b_i^*=\one_{\{P^{(i)}<D_*\}}$ and update
+\[
+        P^{(i+1)}=P^{(i)}(1+\beta b_i^*\epsilon_i\tanh f_i)
+\]
+at the active intervals, where $\epsilon_i$ is the next
+time sign. At such a prefix minimize
+$\int P^{(i)} b_i^*\log\cosh(\lambda A_i+P_i)\,dx$
+over the indicated correction space. On the space of restrictions
+to the positive part of the weight, the objective is coercive
+in weighted $L^1$ since $\log\cosh z\ge|z|-\log 2$. This gives
+a minimizer in finite dimension. Choose any representative,
+or zero if the weight vanishes. For each test $Q$ in this space,
+\[
+      \int P^{(i)} b_i^* Q\tanh f_i\,dx=0 .
+\]
+At inactive steps keep the density unchanged.
+The Euler equations and averaging of future signs apply
+also with the padded clock. Namely the terminal density
+$P=P^{(m)}$ has spatial integral one at each time and
+satisfies
+\[
+  \E_\nu\sum_i d_i\ge7k/8,\qquad
+  \lambda\int P G=\beta\sum_i\E_\nu b_i^* f_i\tanh f_i ,
+                      \qquad d\nu=P\,dt\,dx .
+\]
+Indeed, testing with the constant preserves spatial mass at
+every update. Earlier active corrections preserve each later
+designated parent mass because their spaces contain those rectangle
+indicators. For the gain identity, averaging future signs in reverse
+order recovers $P^{(i+1)}$ after the current sign and gives a uniform
+spatial marginal. The constant time block contributes $\int G=0$.
+In the time Haar expansion each active coefficient $A_i$ contributes
+$\beta\E_\nu b_i^* A_i\tanh f_i$. Test the Euler identity with
+$Q=P_i$ to replace $\lambda A_i$ by $f_i$. All skipped coefficients
+vanish.
+
+We have $P\le2D_*$, relative entropy at most
+$c_0^2u$ and $\int P^2\le\exp(c_0^2u)$.
+For the latter estimate divide the squared running
+density by $(1+\beta^2)$ raised to the number of active
+steps so far. This gives a supermartingale whose terminal
+divisor is deterministic. The entropy estimate follows
+by the binary chain rule.
+
+Let $E=\{P<D_*\}$ and $\delta=\nu(E^c)$.
+Then $\delta\le e^{-(C_0-c_0^2)u}$ and
+\[
+    \nu(E)\operatorname{KL}(\nu(\cdot\mid E)\Vert dt\,dx)
+                      \le c_0^2u+H_{\rm bin}(\delta)
+\]
+by entropy splitting, with binary entropy in nats.
+On $E$ every active multiplier is one. Apply the
+entropy inequality with \eqref{path} integrated in time,
+using $0\le\psi(z)\le z\tanh z$. The gain sum before
+multiplication by $\beta$ is at least
+\[
+     (1-\delta)\eta k/2-c_0^2u-H_{\rm bin}(\delta)
+                                    -\eta k/8\ge c k .
+\]
+Here take $c_0>0$ small and $C_0$ large, so
+$c_0^2\le\eta/32$, $\delta\le1/8$ and
+$H_{\rm bin}(\delta)\le\eta/32$. Keeping this last
+entropy loss small covers even $k=1$. It follows that
+\begin{equation}\label{gain}
+          \int P G\ge c\sqrt{R k\min(v,k)}
+           \ge c'(\log L)\sqrt{\min(v,\log L)} .
+\end{equation}
+For the last step, \eqref{key} gives $Rk\ge A^2$ and $Rk^2\ge A^3$.
+Now use \eqref{A}.
+
+Put $b=(\log L)\sqrt{\min(v,\log L)}$. Since $P$
+is a probability density bounded by $2e^{C_0 v}$,
+\eqref{gain} yields
+\begin{equation}\label{test}
+    \max_{j\in\mathcal A}\int(\pm Y_j-c'b/2)_+
+                       \ge (c'b/4)e^{-C_0v}
+\end{equation}
+separately for either sign, by averaging in $t$.
+
+\section{Global counts and consequences}
+
+Use both signs and dyadic numbers $v=2^h$ with
+$0\le h\le\lceil\log_2 a\rceil$. For each fixed sign and number there are
+fewer than $\lceil e^{a/2}\rceil$ violations of
+\eqref{excess} with appropriate absolute constants, by
+testing this many dates in \eqref{test}, where
+$b\gg a\sqrt v$ for $v\le2a$. Take the union over
+the $O(\log(2+a))$ tests, obtaining fewer than
+$e^a$ exceptions for large $a$. For an intermediate
+$v$ take the next dyadic value, increasing $C$.
+For $1\le p\le a$, using $v=p$ and
+$z^p\ge b^{p-1}(z-b)_+$ for $z\ge0,b>0$ proves the
+moment lower bound for $Y_j$ (even for each of its two
+parts separately). For $p>a$ use monotonicity.
+Now $\|Y_j\|_p\le2\|G_j\|_p$, proving Theorem~\ref{main}.
+
+For the upper count choose
+$a=C\max(B^{2/3},B/\sqrt p)$ with $C$ large, so
+$c a\sqrt{\min(p,a)}>B$. For the reverse bound
+take the ordinary sequence of \cite[Theorem~1.1]{A2}
+and $a=c_1\max(B^{2/3},B/\sqrt p)$ with $c_1$
+small. Then all dates through $\lfloor e^a\rfloor$
+have norm at most $B$, since the upper bound uses
+the smaller of the two scales $h_j^{3/2}$ and
+$h_j\sqrt p$, $h_j=\log(2+j)$. This proves
+Corollary~\ref{count}.
+
+\paragraph{Spatial tails.}
+At each nonexceptional date in the plane with
+$\|Y_j\|_2\le C_1 a$, Cauchy--Schwarz in \eqref{excess}
+implies
+\[
+   \PP_x(\pm Y_j> c a\sqrt v)\ge c_2 e^{-C_2 v}
+             \qquad(1\le v\le a)
+\]
+for each sign, with constants allowed to depend on $C_1$.
+For example this applies to the sequence of \cite[Theorem~1.1]{A2} in
+$(M,2M]$, with $a=\varepsilon\log M$ and fewer than
+$M^\varepsilon$ exceptions for each fixed
+$0<\varepsilon<1$ and large $M$. Its upper tails already
+follow from the same theorem. The constants in this application depend
+on $\varepsilon$.
+
+\begin{thebibliography}{A2.1}
+\bibitem[A2]{A2} Puniru, \emph{Subgaussian Discrepancy at Every
+Prefix of One Planar Sequence}, A2, v1.0.
+\bibitem[A2.1]{A21} Puniru, \emph{Arbitrary Real Weights, Periodic
+Cubature and Growing Moments in Three Dimensions}, A2.1, v1.0.
+\bibitem[B1]{B1} Puniru, \emph{Empty Boxes for Arbitrary Real Weights
+and the Signed Small Ball Inequality in Dimension Three}, B1, v1.0.
+\end{thebibliography}
+\end{document}

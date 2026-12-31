@@ -1,0 +1,319 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{graphicx,xcolor,fancyhdr}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ii}{\mathrm i}
+
+\title{Global Counts for Geometric Means and Small-Value Probabilities of Planar Discrepancy}
+
+\definecolor{Ocean}{HTML}{006763}
+\definecolor{Slate}{HTML}{22364B}
+\usepackage[unicode,bookmarks=false,colorlinks=true,linkcolor=Ocean,citecolor=Ocean,urlcolor=Ocean]{hyperref}
+\hypersetup{pdfauthor={Puniru},pdftitle={B4.1},pdfsubject={AIM 536 / B4  /  B4.1 / Technical supplement}}
+\author{Puniru}
+\date{Version 1.0}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{Ocean}\bfseries AIM 536\quad / \quad B4  /  B4.1}
+\fancyhead[R]{\sffamily\small\color{Slate}Technical supplement}
+\fancyfoot[L]{\sffamily\footnotesize\color{Slate}Puniru\quad / \quad v1.0}
+\fancyfoot[R]{\sffamily\small\bfseries\color{Ocean}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{empty}
+\noindent{\sffamily\small\bfseries\color{Ocean}AIM 536\quad / \quad B4  /  B4.1\hfill DISTRIBUTIONS AND HAAR\par}
+\vspace{3pt}\noindent{\color{Ocean}\rule{\linewidth}{1.15pt}\par}
+\vspace{12pt}
+{\raggedright\color{Slate}\LARGE\bfseries\@title\par}
+\vspace{11pt}
+{\noindent\sffamily\color{Slate}\bfseries\@author\hfill\normalfont\sffamily\small Technical supplement\quad / \quad\@date\par}
+\vspace{10pt}}
+\makeatother
+\allowdisplaybreaks[2]
+\raggedbottom
+\tolerance=2600
+\emergencystretch=4em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We count small-discrepancy prefixes of an infinite planar sequence
+for all orders down to the geometric mean. Outside fewer than $e^a$
+prefix lengths, a single small-value estimate holds at all radii
+and for all univariate additions. The proof compares pairs of
+widely separated prefix lengths and uses a characteristic function
+estimate on a binary tree for clusters. The bounds also allow a fixed
+initial function if the radius is at least one.
+\end{abstract}
+
+\section{Results}
+
+Use planar sites $z_l$ with possible repetitions, fixed
+real increments $b_l$ and
+\[
+ G_j(x,y)=F(x,y)+\sum_{l\le j} b_l\one_{\{z_l<(x,y)\}}
+                     -jxy+V_j(x)+W_j(y).
+\]
+The functions are arbitrary real measurable and finite
+almost everywhere, with $F$ the same at all dates.
+Comparison is strict in both coordinates. Throughout
+choose finite Borel versions off null sets, including
+in applications of \cite[Theorem~1.1]{B3}. Write $D_j$ for ordinary
+unnormalized discrepancy ($b_l=1$, $F=V_j=W_j=0$), $\PP$ for area on the square,
+and $\|G\|_0=\exp(\int\log|G|)$ whenever the negative
+part has finite integral. The value $+\infty$ is allowed. For
+$0<p<\infty$ use $(\int |G|^p)^{1/p}$ and for $p=\infty$ the
+essential supremum.
+
+\begin{theorem}\label{th}
+There are absolute $c,C>0$ such that for every sufficiently
+large real $a$ there are fewer than $e^a$ exceptional
+positive integers in the entire sequence. At all other
+dates,
+\[
+  \PP\{|G_j|\le v\}\le C(v/a)^{1/16}\quad(v\ge1),
+   \qquad \|1+|G_j|\|_0\ge c a .
+\]
+When $F=0$ we have at these dates
+\[
+   \PP\{|G_j|\le v\}\le C(v/a)^{1/32}\quad(v>0),
+             \qquad \|G_j\|_0\ge c a .
+\]
+The additions $V_j,W_j$ may vary to optimize the small
+value probability separately at each date and radius.
+\end{theorem}
+
+\begin{corollary}\label{counts}
+For all large $B$ and simultaneously for all
+$0\le p\le\infty$ one has for ordinary planar sequences
+\[
+ \sup_{(z_l)}\log\big(1+\#\{j\ge1:\|D_j\|_p\le B\}\big)
+      \asymp \max\left(B^{2/3},\,\frac B{\sqrt{\max(1,p)}}\right)
+\]
+with absolute constants. One sequence of distinct sites
+gives all the lower comparisons. At $p=0$ the convention
+is the geometric mean.
+\end{corollary}
+
+The theorem uses the separated tree and clock of \cite[Sections~2--3]{B4}
+and the characteristic function argument of \cite[Theorem~1.1]{B3}. There
+are two regimes. Many extremely widely separated dates
+are controlled by the two-dimensional estimate on their
+differences. A cluster of smaller diameter has a tree
+with polynomially many active levels, which allows us
+to apply the three-dimensional argument with padding.
+
+\section{A characteristic function on the tree}
+
+Take a separated tree as in \cite[Sections~2--3]{B4} and
+write $R$ for its scale and $k$ for its height, with
+$1\le k\le R$, $M=2^{2R}$. Thus the map $J(t)$ into
+the leaf dates, with $t$ uniform on $[0,1)$, has
+exactly $k$ active bits on each path, at time depths
+$i\in[0,R]$. Activity is determined by the time prefix
+of depth $i$. On every dyadic $I$ of depth $i$ the
+range of $J$ has diameter at most $M2^{-i}$ (also
+for deeper intervals, where the map is constant after
+the last active bit). For active $I$ the child
+sign $\epsilon_I$ positive on the right satisfies
+\[
+ d_I(t)=\frac{J(t)-\min_I J}{M2^{-i}}\in[0,1],\qquad
+                \E_I\epsilon_I d_I\ge1/32,
+\]
+where $\E_I$ now denotes uniform averaging within $I$.
+
+Put $U(t,x,y)=\exp(\ii\tau G_{J(t)}(x,y))$ and
+$\chi=\int U$ over all three variables. We claim
+\begin{equation}\label{char}
+ |\chi|\ll (\min(1,|\tau|)\sqrt{kR})^{-1/4}
+                                   +k^{-1/4}\quad(\tau\ne0).
+\end{equation}
+We give details of the changes from \cite[Sections~2--4]{B3}.
+By conjugation assume $\tau>0$.
+
+Let $n\ge2R+2$, $\rho=M2^{-n}$ and $w=\tau\rho\le1$.
+On each active $I$ take precisely $R$ spatial shapes
+$(r,n-i-r)$, $0\le r<R$. Mark each box $Q$ in a
+shape if none of the sites with $\min_I J<l\le\max_I J$
+lies in $Q$. The missing area is at most $\rho$ at
+each active interval and each of its shapes. For
+independent uniform $t,t'\in I$ set
+\[
+ V=U(t,\cdot)\overline{U(t',\cdot)},\qquad
+            \theta=w(d_I(t)-d_I(t')).
+\]
+On each marked box, in relative coordinates $(y_1,y_2)$,
+one has precisely $V=A_1(y_1)A_2(y_2)
+\exp(-\ii\theta y_1y_2)$ for unimodular functions $A_1,A_2$.
+Indeed $F$ and all earlier sites cancel and each remaining
+site omits a coordinate locally. Thus the spatial
+calculation in \cite[Section~3, eqs.~(5)--(7)]{B3} gives
+\[
+   (VH_r)_Q=-\ii\theta V_Q/16+e_{IrQ},\qquad
+   \sum_{r,Q\ {\rm marked}} |Q|\,|e_{IrQ}|
+                       \ll 1+w\sqrt R+Rw^2,
+\]
+using the product $H_r$ of spatial signs for the
+indicated shape and normalized box averages. In that
+calculation only the number $R$ and the distinctness
+of depths in either coordinate are needed. The squares
+of the one-axis coefficients of $V$ sum to $O(1)$,
+the replacement by the separable product costs $O(w)$
+per coefficient, and the remaining Taylor error per
+box average is $O(w^2)$.
+
+Sum the pairings with weights $|I|\,|Q|$ over active
+intervals and marked boxes, averaging against
+$\epsilon_I(t)$ over both time arguments. By the same
+orthogonality as in \cite[Section~4]{B3}, the left side of
+this pairing has modulus at most $\sqrt{kR}$.
+In detail, $M_I=\E_I U$ has modulus at most one, and
+$\sum_I |I|\,\|\E_I(\epsilon_I U)\|_2^2\le1$, where this
+and subsequent interval sums run over all active $I$.
+The spatial sum of masked signs has squared $L^2$ norm
+at most $R$ at each $I$, and $\sum_I|I|=k$.
+The error is $O(k(1+w\sqrt R+Rw^2))$, plus $O(w\rho kR)$
+for restoring the missing boxes in the main term.
+
+After division by $-\ii wR/16$, the restored main term
+is the integral over space of
+\[
+ \sum_I |I|\left[
+ \E_I(\epsilon_I d_I U)\,\overline{M_I}
+       -\E_I(\epsilon_I U)\,\overline{\E_I(d_I U)}
+                                   \right].
+\]
+For $c_I=\E_I(\epsilon_I d_I)$ we have
+\[
+   \sum_I|I|\|\E_I((\epsilon_I d_I-c_I)U)\|_2^2\ll1 .
+\]
+Indeed decompose $\epsilon_I d_I-c_I$ into time martingale
+differences within $I$. At relative depth $\ell\ge1$
+the oscillation of $d_I$ on any subinterval of that
+depth is at most $2^{-\ell}$ by the diameter bound for
+$J$, and the sign is fixed. At relative depth zero use
+the trivial bound. Thus for fixed $\ell$ the contribution
+pairs only with the time difference of $U$ at depth
+$i+\ell$ at a cost $O(2^{-\ell})$ in norm, as in \cite[Section~2]{B3}. Sum first in squared norm over intervals
+at a given $i$ and then over $i$, using disjointness
+and orthogonality. Sum the resulting norms over $\ell$.
+
+Consequently the last main term after division is
+$\sum_I c_I|I|\int|M_I|^2+O(\sqrt k)$. Its leading
+term is at least $k|\chi|^2/32$. Indeed $c_I\ge1/32$
+and $\sum_I |I|\int M_I=k\chi$ by exact path multiplicity.
+Combining all estimates gives
+\[
+    |\chi|^2\ll(w\sqrt{kR})^{-1}+ k^{-1/2}+w+\rho ,
+\]
+where $k\le R$ is used for the term $1/(wR)$.
+Choose $b=\min(1,\tau)$ and, when $b\sqrt{kR}\ge1$,
+\[
+       \frac{(b\sqrt{kR})^{-1/2}}{8\max(1,\tau)}
+       <\rho\le\frac{(b\sqrt{kR})^{-1/2}}{4\max(1,\tau)}
+\]
+by rounding $n$ up. This proves \eqref{char}, with the
+other case trivial.
+
+Use the majorant $\one_{\{|u|\le v\}}\le e^{1/2}e^{-u^2/(2v^2)}$.
+By the Fourier transform of the Gaussian it suffices to integrate
+\eqref{char} at frequency $t/v$ against the standard Gaussian
+density. The singularity $|t|^{-1/4}$ is integrable at zero. Since $v\ge1$ implies
+$1/\min(1,|t|/v)\le v(1+|t|^{-1})$, we obtain
+\begin{equation}\label{prob}
+    \int_0^1\PP\{|G_{J(t)}|\le v\}\,dt
+        \ll (v/\sqrt{kR})^{1/4}+k^{-1/4}\qquad(v\ge1).
+\end{equation}
+
+\section{Two regimes of separation}
+
+For any sufficiently large $a$, any $1\le v\le a$ and
+any set of $\lceil e^{a/2}\rceil$ distinct dates, we
+show that at least one member satisfies
+\begin{equation}\label{one}
+                       \PP\{|G_j|\le v\}\ll(v/a)^{1/16}.
+\end{equation}
+Select a maximal subset of dates with mutual distances
+at least $D=\exp(a^3)$. If its size $m$ is at least
+$e^{a/4}$, average the indicators of the $m$ events
+in \eqref{one}. For distinct $j,l$ in the subset,
+their intersection requires $|G_j-G_l|\le2v$.
+The initial term cancels, and up to sign this difference
+has the form in \cite[Theorem~1.1, eq.~(3)]{B3} for
+$|j-l|$ planar sites. Its scale is $\sqrt{\log(2+|j-l|)}\ge a^{3/2}$.
+Hence the integral of the square of the average is bounded by
+\[
+                     m^{-1}+C(v/a^{3/2})^{1/8}.
+\]
+Cauchy--Schwarz proves \eqref{one} for some date.
+
+Otherwise the original dates are covered by fewer than
+$e^{a/4}$ intervals of length $2D$.
+One contains at least $e^{a/4}$ dates. Apply \cite[Sections~2--3]{B4}
+to the dates in that interval.
+Its selected scale and height satisfy
+\[
+         k^{4/5}R^{1/5}\gg a,\qquad R\ll a^3 .
+\]
+Indeed $k\ge1$, so two selected leaves are separated
+by at least $2^R$. Thus $k\gg a^{1/2}$ and
+$\sqrt{kR}\ge k^{4/5}R^{1/5}\gg a$.
+The average in \eqref{prob} is therefore
+$O((v/a)^{1/4}+a^{-1/8})$. This proves \eqref{one}
+also in this case.
+
+Take the union of the exceptional dates for radii
+$1,2,4,\dots$ up to $a$ and include $a$ itself.
+The size is less than $e^a$ for large $a$ by \eqref{one},
+and rounding up proves the first probability assertion
+of Theorem~\ref{th}. For $v>a$ use the trivial bound one. The choice of the univariate terms
+can vary with the test since both arguments work for
+any such collection on the selected dates. If at a
+fixed radius too many dates admitted a violating choice,
+we could use one such choice at each of them.
+
+When $F=0$, for $0<v<1$ the two-dimensional estimate
+of \cite[Theorem~1.1, eq.~(3)]{B3} at date $j$ gives a bound
+$C v^{1/8}$. Take the
+geometric mean with the bound $C a^{-1/16}$ at one,
+and enlarge the right side to $C(v/a)^{1/32}$.
+The claims for the geometric means now follow by bounding
+the negative part of $\log((1+|G_j|)/a)$ or of
+$\log(|G_j|/a)$ in expectation. Indeed its tail is at
+most $Ce^{-t/32}$ for $t\ge0$, using zero probability
+below one for the first numerator. This proves the theorem.
+
+For Corollary~\ref{counts} use \cite[Corollary~1.2]{B4}
+for $p\ge1$. For $0\le p\le1$ the geometric mean
+is a lower bound for all the $p$-means by Jensen,
+and the arithmetic mean is an upper bound. Use
+Theorem~\ref{th} with $a$ a sufficiently large multiple
+of $B$ for the upper count. For the lower count take the sequence
+of \cite[Theorem~1.1]{A2}, as in \cite[Corollary~1.2]{B4}.
+
+\paragraph{Scope.}
+The radius restriction matters for general $F$.
+For ordinary increments and $V_j=W_j=0$, let $(A_j)$
+be disjoint positive-area sets and put $F=-D_j$ on
+$A_j$ and zero elsewhere. Then every $G_j$ vanishes on
+a set of positive area. The example can have bounded $F$.
+Take all sites equal to $(1/2,1/2)$ and $A_j$ the
+strips $2^{-j-1}<x<2^{-j}$, where $|D_j|\le j2^{-j}$.
+
+\begin{thebibliography}{B4}
+\bibitem[A2]{A2} Puniru, \emph{Subgaussian Discrepancy at Every
+Prefix of One Planar Sequence}, A2, v1.0.
+\bibitem[B3]{B3} Puniru, \emph{Characteristic Functions and Geometric
+Means of Discrepancy in Dimensions Two and Three}, B3, v1.0.
+\bibitem[B4]{B4} Puniru, \emph{Counting All Small-Discrepancy Prefixes
+of a Planar Sequence}, B4, v1.0.
+\end{thebibliography}
+\end{document}

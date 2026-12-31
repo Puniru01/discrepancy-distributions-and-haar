@@ -1,0 +1,200 @@
+\documentclass[10pt,a4paper,UTF8,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[a4paper,left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{graphicx,xcolor,fancyhdr}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\title{二维、三维偏差的特征函数与几何均值}
+
+\definecolor{Ocean}{HTML}{006763}
+\definecolor{Slate}{HTML}{22364B}
+\usepackage[unicode,bookmarks=false,colorlinks=true,linkcolor=Ocean,citecolor=Ocean,urlcolor=Ocean]{hyperref}
+\hypersetup{pdfauthor={Puniru},pdftitle={二维、三维偏差的特征函数与几何均值},pdfsubject={AIM 536 / B3 / Technical notes in Chinese}}
+\author{Puniru}
+\date{Version 1.0}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{Ocean}\bfseries AIM 536\quad / \quad B3}
+\fancyhead[R]{\sffamily\small\color{Slate}Technical notes in Chinese}
+\fancyfoot[L]{\sffamily\footnotesize\color{Slate}Puniru\quad / \quad v1.0}
+\fancyfoot[R]{\sffamily\small\bfseries\color{Ocean}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{empty}
+\noindent{\sffamily\small\bfseries\color{Ocean}AIM 536\quad / \quad B3\hfill DISTRIBUTIONS AND HAAR\par}
+\vspace{3pt}\noindent{\color{Ocean}\rule{\linewidth}{1.15pt}\par}
+\vspace{12pt}
+{\raggedright\color{Slate}\LARGE\bfseries\@title\par}
+\vspace{11pt}
+{\noindent\sffamily\color{Slate}\bfseries\@author\hfill\normalfont\sffamily\small Technical notes in Chinese\quad / \quad\@date\par}
+\vspace{10pt}}
+\makeatother
+\allowdisplaybreaks[2]
+\raggedbottom
+\tolerance=2600
+\emergencystretch=4em
+\begin{document}
+\maketitle
+\noindent{\small\color{Ocean}中文证明札记\quad / \quad 配合英文工作稿阅读。定理的完整表述与适用范围以同版英文稿为准。}\par
+\section{相位估计的目标与尺度}
+
+在 $[0,1)^d$ 上取 Lebesgue 概率，考虑
+\begin{equation*}
+ G(x)=\sum_{l=1}^N b_l\mathbf 1_{\{z_l<x\}}-N\prod_{a=1}^d x_a
+          +\sum_{a=1}^d V_a(x_{\widehat a}),\qquad
+ \chi_d(\tau)=\int e^{\mathrm i\tau G(x)}\,dx .
+\end{equation*}
+这里 $N\ge1$，节点可重合，逐坐标严格比较，$b_l$ 是任意实数。每个 $V_a$ 都与第 $a$ 轴无关，可测且几乎处处取有限实值。下文关于截面的断言依 Fubini 定理在几乎处处的意义下成立。记
+\begin{equation*}
+ h=\log(2+N),\qquad R_d=h^{\min((d-1)/2,1)},\qquad
+ \gamma_d=2^{-(d-3)_+}/8 .
+\end{equation*}
+本附录推导两个对非零频率成立的估计
+\begin{align}
+ |\chi_d(\tau)|&\le C\big(\min(1,|\tau|)R_d\big)^{-1/4}
+                                    &&(d=2,3),\label{zhlow}\\
+ |\chi_d(\tau)|&\le C_d\big(|\tau|R_d\big)^{-\gamma_d}
+                                    &&(d\ge2).\label{zhfull}
+\end{align}
+在二维和三维，第一个估计给出所需的对数尺度。第二个估计还能控制任意小区间的概率，从而给出每个平移的几何平均下界。
+
+\paragraph{一个一维平方和估计。}
+令 $I$ 为深度 $i$ 的二进半开区间，即 $|I|=2^{-i}$。记 $u_I(x)=(x-\inf I)/|I|$，$\epsilon(u)$ 在左右半区间分别为 $-1,1$，$\epsilon_I=\epsilon\circ u_I$。在每个这样的 $I$ 上定义常值函数
+\begin{equation*}
+ (T_{i,a}f)|_I=\mathbb E_{x\in I}a(u_I(x))f(x),
+ \qquad a(u)\in\{\epsilon(u),\,u-1/2,\,u\epsilon(u)-1/4\}.
+\end{equation*}
+所有局部平均均按归一化长度或体积取。对三个核都有
+\begin{equation}
+ \sum_{i\ge0}\|T_{i,a}f\|_2^2\le C\|f\|_2^2 . \label{zhbes}
+\end{equation}
+事实上，令 $E_j$ 表示深度 $j$ 的平均算子，$D_j=E_{j+1}-E_j$。核均值为零且在每半段上线性，故 $a=\sum_{\ell\ge0}D_\ell a$，且 $\|D_\ell a\|_\infty\le C2^{-\ell}$。缩放至 $I$ 后，第 $\ell$ 项只与 $D_{i+\ell}f$ 配对。由区间上的 Cauchy--Schwarz 不等式，
+$\|T_{i,D_\ell a}f\|_2\le C2^{-\ell}\|D_{i+\ell}f\|_2$。
+固定 $\ell$ 时对 $i$ 用正交性，再对 $\ell$ 用三角不等式，即得 \eqref{zhbes}。固定其余变量也可在单轴上使用。
+
+\section{两个时间截面在空盒上的展开}
+
+先设 $d=s+1$，$s=1,2$，以 $(t,x)$ 表示时间与 $s$ 个空间坐标。由共轭对称性只看 $\tau>0$。取整数 $n\ge\lceil\log_2N\rceil+2$，使
+$\rho=N2^{-n}$，$w=\tau\rho\le1$。时间深度取 $0\le i\le\lfloor n/2\rfloor$，空间深度向量 $r$ 满足 $\sum_a r_a=n-i$。相应形状数为
+\begin{equation*}
+ L_i=\binom{n-i+s-1}{s-1}\asymp n^{s-1},\qquad L=\sum_iL_i\asymp n^s .
+\end{equation*}
+
+固定时间区间 $I$ 和形状 $r$。在该形状的空间盒 $Q$ 中，保留 $I\times Q$ 不含节点的那些，记其并的指示函数为 $m_{Ir}$。固定 $i,r$ 后，舍弃的时空总体积至多为 $\rho$。令 $H_r$ 为各空间轴相应深度子区间符号的乘积。取
+\begin{equation*}
+ U(t,x)=e^{\mathrm i\tau G(t,x)},\quad
+ V(x)=U(t,x)\overline{U(t',x)},\quad
+ \theta=w(u_I(t)-u_I(t')),\qquad t,t'\in I .
+\end{equation*}
+在保留的 $Q$ 上用各边局部坐标 $y_a$，有
+\begin{equation*}
+ V=A(y)e^{-\mathrm i\theta\prod_a y_a},\qquad
+ A(y)=\begin{cases}
+ \text{模为一的常数},&s=1,\\
+ a_1(y_1)a_2(y_2),\quad |a_j|=1,&s=2.
+ \end{cases}
+\end{equation*}
+时间坐标在 $I$ 外的原子在两截面相减时消去。在 $I$ 内的原子至少有一个空间坐标落在 $Q$ 的相应边外，因此原子指标在该轴上为常数。缺少时间坐标的附加项消去，其他附加项各自缺少一条空间轴。体积项展开后只有最高次乘积保留全部空间变量，其系数中 $N|I||Q|=\rho$。这些事实给出了上式。
+
+写 $V_Q=\mathbb E_Q V$，设
+\begin{equation}
+ (VH_r)_Q=-\mathrm i\theta 4^{-s} V_Q+e_{IrQ}.
+ \label{zhloc}
+\end{equation}
+以下求和只取保留的盒。对每个固定的 $I,t,t'$，有
+\begin{equation}
+ \sum_{r,Q}|Q|\,|e_{IrQ}|\le
+ \begin{cases}C w^2,&s=1,\\
+ C(1+w\sqrt n+n w^2),&s=2 .
+ \end{cases} \label{zherr}
+\end{equation}
+$s=1$ 时仅有一种形状，直接展开指数，利用 $\int_0^1 y\epsilon(y)\,dy=1/4$ 及 $|V-A|\le w$。当 $s=2$ 时，在每个 $Q$ 中令
+\begin{equation*}
+ M_j=\int_0^1a_j,\quad B_j=\int_0^1\epsilon a_j,\quad
+ C_j=\int_0^1(y\epsilon(y)-1/4)a_j(y)\,dy .
+\end{equation*}
+展开得
+\begin{equation*}
+ (VH_r)_Q=B_1B_2-\mathrm i\theta (M_1/4+C_1)(M_2/4+C_2)+O(w^2).
+\end{equation*}
+因 $|M_1M_2-V_Q|\le w$，只须对 $|B_1B_2|$、$w(|C_1|+|C_2|)$ 及 $w^2$ 求和。
+
+关键是所有形状共用同一个 $V$。局部因子 $a_j$ 可以随盒改变。在 $Q$ 上沿第 $j$ 轴对 $A$ 用符号核，另一因子模为一，故该系数的模恰等于 $|B_j|$。改为对 $V$ 取系数，误差至多为 $w$。同理，核 $y\epsilon(y)-1/4$ 给出 $|C_j|$ 的对应比较。固定 $i$ 时，每条轴上的 $r_j$ 随形状变化不重复。因此按盒积分并对共同的 $V$ 应用 \eqref{zhbes}，得到
+\begin{equation*}
+ \sum_{r,Q}|Q|\sum_{j=1}^2(|B_j|^2+|C_j|^2)
+ \le C(1+nw^2).
+\end{equation*}
+以 $2|B_1B_2|\le |B_1|^2+|B_2|^2$ 控制零阶项，对 $C_j$ 用 Cauchy--Schwarz 不等式，代入即得 \eqref{zherr}。
+
+\section{保留局部平均的模平方}
+
+以 $\mathbb E_I$ 表示对给定深度全部时间区间按长度加权平均，给定 $I$ 后独立均匀选取 $t,t'\in I$。定义
+\begin{equation*}
+ P=\sum_i\mathbb E_I\mathbb E_{t,t'\in I}
+    \epsilon_I(t)\int V(x)\sum_r m_{Ir}(x)H_r(x)\,dx .
+\end{equation*}
+记 $M_I(x)=\mathbb E_{t\in I}U(t,x)$。先对时间积分得到
+$\mathbb E_{t\in I}(\epsilon_I U)\,\overline{M_I}$。第一因子的平方模按空间积分、按 $I$ 平均并对 $i$ 求和，因时间 Haar 正交性至多为一。第二因子的模至多为一。固定 $I$ 时，各 $m_{Ir}H_r$ 属于不同的空间 Haar 子空间，平方范数至多为一。于是 $|P|\le\sqrt L$。
+
+另一方面，将 \eqref{zhloc} 代入，把主项补到所有盒上，代价至多为 $w\rho L$。由 \eqref{zherr}，
+\begin{align*}
+ P&=-\mathrm i4^{-s} w\sum_i L_i\mathbb E_I\int K_I(x)\,dx
+      +O\big(\sqrt L+wL(n^{-1/2}+w+\rho)\big),\\
+ K_I&=\mathbb E_{t,t'\in I}\epsilon_I(t)(u_I(t)-u_I(t'))V(x).
+\end{align*}
+这里 $s=2$ 时局部误差中的常数项对 $i$ 求和给出 $O(n)=O(\sqrt L)$。由两次抽样独立，
+\begin{align*}
+ K_I&=\tfrac14 |M_I|^2
+ +\mathbb E_{t\in I}[(u_I\epsilon_I-1/4)U]\,\overline{M_I}
+ -\mathbb E_{t\in I}[\epsilon_I U]\,\overline{\mathbb E_{t\in I}[u_I U]} .
+\end{align*}
+后两项各含一个零均值核。用 \eqref{zhbes} 及 $\sum_iL_i^2\le C L^2/n$ 得
+\begin{equation*}
+ \sum_iL_i\mathbb E_I\int|K_I-|M_I|^2/4|\,dx\le CL/\sqrt n .
+\end{equation*}
+每一层都满足 $\mathbb E_I\int|M_I|^2\ge|\chi_d(\tau)|^2$。取 $P$ 的虚部并结合上界可得
+\begin{equation}
+ |\chi_d(\tau)|^2\le C\big((w\sqrt L)^{-1}+n^{-1/2}+w+\rho\big).
+ \label{zhcost}
+\end{equation}
+
+令 $b=\min(1,\tau)$，$R=R_d=h^{s/2}$。在 $bR\le1$ 时直接用 $|\chi_d|\le1$。否则将深度取整，使
+\begin{equation*}
+ \frac{(bR)^{-1/2}}{8\max(1,\tau)}
+ <N2^{-n}\le\frac{(bR)^{-1/2}}{4\max(1,\tau)} .
+\end{equation*}
+于是 $w\sqrt L\gtrsim wR\gtrsim\sqrt{bR}$，$w+\rho\lesssim (bR)^{-1/2}$。又因 $s\le2$ 且 $n\gtrsim h$，$n^{-1/2}$ 也满足该上界。对 \eqref{zhcost} 开方得到 \eqref{zhlow}。
+
+\section{高频、升维与几何平均}
+
+先估计带缺轴因子的振荡积分
+\begin{equation*}
+ \int_{[0,1)^d}e^{\mathrm i q\prod_j x_j}
+            \prod_a f_a(x_{\widehat a})\,dx,\qquad |f_a|\le1.
+\end{equation*}
+在二维，对外层积分用 Cauchy--Schwarz 不等式，内层积分是频率 $qx$ 处的 Fourier 变换。由 Plancherel 公式，上界为 $C|q|^{-1/2}$。在三维，先对前两轴用 Cauchy--Schwarz 不等式去掉 $f_3$。平方展开引入两个第三坐标 $z,z'$，此时二维频率为 $q(z-z')$。因 $|z-z'|^{-1/2}$ 可积，三维上界为 $C|q|^{-1/4}$。对 $|q|\le1$ 可取平凡界，两维和三维均可使用指数 $1/4$。
+
+在第一轴沿所有节点坐标切分，得到至多 $N+1$ 个正长度区间。原子部分在每段上与第一轴无关。将长度 $\ell$ 的区间缩放至单位区间，体积项的常数端点贡献也并入缺轴因子。取 $|q|=|\tau|N\ell$，由凹性得到
+\begin{equation*}
+ |\chi_d(\tau)|\le C(|\tau|N)^{-1/4}\sum_\ell\ell^{3/4}
+ \le C'|\tau|^{-1/4}.
+\end{equation*}
+当 $|\tau|>1$，取此界与 \eqref{zhlow} 的几何平均。当 $|\tau|\le1$，用 \eqref{zhlow} 及平凡界。两种情况均得到 \eqref{zhfull} 的二维和三维情形。
+
+若 $d\ge4$，对前 $d-1$ 轴使用 Cauchy--Schwarz 不等式，再引入两个末坐标 $z,z'$。在 $z\ne z'$ 时，两截面之差除以 $z-z'$ 后仍属 $d-1$ 维同一类函数。体积系数仍为 $-N$，各原子权重乘以
+$(\mathbf1_{\{z_{l,d}<z\}}-\mathbf1_{\{z_{l,d}<z'\}})/(z-z')$，容许为零。缺末轴项抵消，其他附加项仍缺一轴。于是
+\begin{equation*}
+ |\chi_d(\tau)|^2
+ \le C_{d-1}(|\tau|h)^{-\gamma_{d-1}}
+ \int_0^1\!\int_0^1 |z-z'|^{-\gamma_{d-1}}\,dz\,dz' .
+\end{equation*}
+积分有限，开方使指数减半，完成归纳。
+
+最后，因 $\mathbf1_{[-1,1]}(x)\le e^{1/2}e^{-x^2/2}$，对 $(G-u)/v$ 使用高斯函数的 Fourier 反演和 \eqref{zhfull}。任意 $u\in\mathbb R$ 和 $v>0$ 均有
+\begin{equation*}
+ \mathbb P\{|G-u|\le v\}
+ \le C_d(v/R_d)^{\gamma_d}\int_{\mathbb R} e^{-q^2/2}|q|^{-\gamma_d}\,dq
+ \le C'_d(v/R_d)^{\gamma_d}.
+\end{equation*}
+取 $v=R_de^{-t}$ 并对 $t\ge0$ 积分，可知 $\log(|G-u|/R_d)$ 的负部积分至多为 $C'_d/\gamma_d$。因此
+$\exp(\int\log|G-u|)\ge c_d R_d$，允许左端为正无穷。由 Jensen 不等式，所有 $q>0$ 的 $L^q$ 下界可共用同一个 $c_d$。在 $d\ge4$ 时，此处得到的对数幂为一。
+
+\end{document}

@@ -1,0 +1,184 @@
+\documentclass[10pt,a4paper,UTF8,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[a4paper,left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{graphicx,xcolor,fancyhdr}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\title{三维空盒判据、任意实权下界与有号小球不等式}
+
+\definecolor{Ocean}{HTML}{006763}
+\definecolor{Slate}{HTML}{22364B}
+\usepackage[unicode,bookmarks=false,colorlinks=true,linkcolor=Ocean,citecolor=Ocean,urlcolor=Ocean]{hyperref}
+\hypersetup{pdfauthor={Puniru},pdftitle={三维空盒判据、任意实权下界与有号小球不等式},pdfsubject={AIM 536 / B1 / Technical notes in Chinese}}
+\author{Puniru}
+\date{Version 1.0}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{Ocean}\bfseries AIM 536\quad / \quad B1}
+\fancyhead[R]{\sffamily\small\color{Slate}Technical notes in Chinese}
+\fancyfoot[L]{\sffamily\footnotesize\color{Slate}Puniru\quad / \quad v1.0}
+\fancyfoot[R]{\sffamily\small\bfseries\color{Ocean}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{empty}
+\noindent{\sffamily\small\bfseries\color{Ocean}AIM 536\quad / \quad B1\hfill DISTRIBUTIONS AND HAAR\par}
+\vspace{3pt}\noindent{\color{Ocean}\rule{\linewidth}{1.15pt}\par}
+\vspace{12pt}
+{\raggedright\color{Slate}\LARGE\bfseries\@title\par}
+\vspace{11pt}
+{\noindent\sffamily\color{Slate}\bfseries\@author\hfill\normalfont\sffamily\small Technical notes in Chinese\quad / \quad\@date\par}
+\vspace{10pt}}
+\makeatother
+\allowdisplaybreaks[2]
+\raggedbottom
+\tolerance=2600
+\emergencystretch=4em
+\begin{document}
+\maketitle
+\noindent{\small\color{Ocean}中文证明札记\quad / \quad 配合英文工作稿阅读。定理的完整表述与适用范围以同版英文稿为准。}\par
+\section{一个判据的两种应用}
+
+本附录给出英文稿主判据的推导，并从空盒与 Haar 和两个例子说明为何要分别处理大小两类系数。全篇在 $[0,1)^3$ 上取 Lebesgue 概率，写坐标为 $(t,y,z)$。深度 $i$ 的二进半开区间长 $2^{-i}$，记包含 $t$ 的这一区间为 $I_i(t)$，左右半段的符号 $\epsilon_i$ 分别为 $-1,1$。对有界实可测函数 $G$ 定义
+\begin{equation*}
+ A_i(t,y,z)=2^i\int_{I_i(t)}\epsilon_i(u)G(u,y,z)\,du .
+\end{equation*}
+记 $\Delta F=F(y_+,z_+)-F(y_+,z_-)-F(y_-,z_+)+F(y_-,z_-)$。
+
+令 $m=n+1$。在总深度 $i+r+b=n$ 的每种形状中选出若干盒
+$I\times R$，其中 $R=J\times L$，三边深度依次为 $i,r,b$。以 $d_i$ 表示经过当前点、时间深度为 $i$ 的入选盒数除以 $m$。设 $\sum_i\int d_i\ge\theta m$，且每个入选盒都配有 $a\ge1$ 和 $s_{I,R}\in\{-1,1\}$。对固定 $t\in I$ 和几乎所有 $y_\pm\in J,z_\pm\in L$ 要求
+\begin{equation*}
+ |\Delta A_i|\le Ka,\qquad
+ \sum_{j=i+1}^n|\Delta A_j|\le K .
+\end{equation*}
+当两轴上的负端点都在首四分之一、正端点都在末四分之一时，另要求几乎处处 $s_{I,R}\Delta A_i\ge\rho a$。固定正的 $\theta,K,\rho$，则对充分大的 $m$，存在密度至多 $2^m$ 的概率 $\nu$，使
+\begin{equation}
+ \mathbb E_\nu G-\int G\ge c_{\theta,K,\rho}m^{3/2}.
+ \label{zhgain}
+\end{equation}
+对 $-G$ 可另选一个概率。先看两个应用。
+
+\paragraph{任意实权求积。}
+取 $M$ 个允许重合的节点 $p_l$ 和任意实数 $w_l$，令
+\begin{equation*}
+ G(x)=M\Big(\sum_{l=1}^M w_l\mathbf 1_{\{p_l<x\}}-tyz\Big),
+ \qquad n=\lceil\log_2 M\rceil+2 .
+\end{equation*}
+逐坐标严格比较。每种形状有 $2^n$ 个盒，至少四分之三为空。形状共 $m(m+1)/2$ 种，选全部空盒便有 $\sum_i\int d_i\ge3m/8$。在空盒上，若 $j\ge i$，节点对 $\Delta A_j$ 有非零贡献，就须同时落在 $I_j(t)$ 内部及两空间端点之间，这与空盒条件矛盾。时间端点的零贡献也由积分直接得到。只剩
+\begin{equation*}
+ \Delta A_j=-\frac{M2^{-j}}4 (y_+-y_-)(z_+-z_-).
+\end{equation*}
+极端四分之一的长度差至少为边长的一半，又有 $1/8\le M2^{-n}\le1/4$，故可取 $a=K=1,\rho=1/128$ 及负号。由 \eqref{zhgain} 左边至多为 $2\|G\|_\infty$，得归一化下界 $cM^{-1}\log^{3/2}(2+M)$。有界的 $M$ 也可在空盒八角取交错差，若用本性上确界则从内部逼近各角。论证没有使用权重之和或总变差。
+
+\paragraph{有号 Haar 和。}
+取 $G=\sum_{|B|\ge 2^{-n}}c_B h_B$，其中 $h_B$ 是三轴子区间符号的乘积，在盒外为零。在体积 $2^{-n}$ 的全体盒中，若至少比例 $\gamma$ 满足 $|c_B|\ge1$，就选这些盒。时间积分只保留时间边恰为 $I_j(t)$ 的项。要在 $R$ 上两轴都有变化，空间深度至少为 $r,b$。结合 $j\ge i$ 和总深度至多 $n$，只剩 $j=i$ 及原盒。极端四分之一上的差为 $4c_B$，可取 $a=|c_B|$，$\rho=K=4$。故 $\|G\|_\infty\ge c_\gamma m^{3/2}$。这里保留固定比例条件，一般实系数按绝对值总和计的强型估计仍需额外论证。
+
+\section{正向选择时间位并保持盒质量}
+
+令 $\lambda=m^{-1/2}$，取 $V_i$ 为所有空间总深度不超过 $n-i$ 的二进矩形指示函数张成的空间。从 $p_0=1$ 开始，在每个深度 $i$ 的时间区间上分别选择
+\begin{equation*}
+ P_i\in\mathop{\rm argmin}_{P\in V_i}
+    \int p_i\log\cosh(\lambda A_i+P)\,dy\,dz,
+ \qquad f_i=\lambda A_i+P_i .
+\end{equation*}
+定义 $p_{i+1}=p_i(1+\epsilon_i\tanh f_i)$。归纳可知 $0<p_i\le2^i$，且 $p_i$ 仅依赖前 $i$ 个时间位和空间点。因 $\log\cosh v\ge |v|-\log2$，目标函数随有限维空间上范数 $\int p_i|P|$ 的增大趋于无穷，故极小值可取到。一阶条件为
+\begin{equation*}
+ \int p_i V\tanh f_i\,dy\,dz=0\qquad(V\in V_i).
+\end{equation*}
+对两个时间子区间求平均便恢复 $p_i$。反之，固定任一子区间，所有 $V\in V_i$ 的加权积分都不变。由 $V_i\subseteq V_j$（$j<i$）向前追溯，得 $\int p_i V=\int V$。
+
+以 $p_m$ 为 $\nu$ 的密度。空间边缘均匀，且
+$\mathbb E_\nu d_i=\int d_i$、$\mathbb E_\nu\epsilon_iP_i=0$。设 $G_i$ 为时间深度 $i$ 的局部平均。由 $\epsilon_i A_i=G_{i+1}-G_i$ 和 $\log p_m=\sum_i(\epsilon_i f_i-\log\cosh f_i)$，得
+\begin{equation}
+ D(\nu\Vert dx)+\mathbb E_\nu\sum_i\log\cosh f_i
+ =\lambda\Big(\mathbb E_\nu G-\int G\Big).
+ \label{zhentropy}
+\end{equation}
+此处 $D$ 为相对熵，$dx$ 表示三维 Lebesgue 概率。最后一步用到了给定空间点及前 $m$ 位后，余下时间位依旧均匀。
+
+取小常数 $\eta>0$，写 $g_i=\eta(1-d_i)$，$\psi(v)=\log(\sinh(v)/v)$，在零点取连续值。固定时间路径，记
+\begin{equation*}
+ Z_k=\int\exp\Big(-\sum_{j=k}^n(g_j+\psi(f_j))\Big)\,dy\,dz,
+ \qquad H_*=-\log Z_0.
+\end{equation*}
+只须逐路径证明 $H_*\ge\eta(1-\theta/2)m$。事实上，对三维空间中与该指数成比例的概率使用相对熵非负性，再用 $0\le\psi(v)\le\log\cosh v$ 和 $\mathbb E_\nu\sum_i g_i\le\eta(1-\theta)m$，即可由 \eqref{zhentropy} 得到 \eqref{zhgain}。
+
+\section{沿固定时间路径反向估计}
+
+记 $\sigma_k$ 为 $Z_k$ 对应的归一化空间概率，$Z_m=1$。令 $\kappa_i=\log(Z_{i+1}/Z_i)$，则
+\begin{equation*}
+ H_*=\sum_i\kappa_i,\qquad
+ d\sigma_i=e^{\kappa_i-g_i-\psi(f_i)}d\sigma_{i+1}.
+\end{equation*}
+可设 $H_*\le\eta m$。反设某个 $\kappa_i<\eta(1-\theta/2)$。由
+$\mathbb E_{\sigma_i}\exp(g_i+\psi(f_i))=e^{\kappa_i}$ 和 Jensen 不等式，
+$\mathbb E_{\sigma_i}d_i>\theta/2$。又因 $e^{\psi(v)}\ge1+v^2/6$ 以及 $1-e^{-\psi(v)}\gtrsim\min(v^2,1)$，有
+\begin{equation}
+ \mathbb E_{\sigma_i}f_i^2+
+ \mathbb E_{\sigma_{i+1}}\min(f_i^2,1)\le C\eta .
+ \label{zhsmall}
+\end{equation}
+
+\paragraph{两套标记坐标。}
+给定按 $\sigma_k$ 抽取的 $(Y,Z)$，对 $j=k,\ldots,n$ 独立添加标记 $T_j$，其密度为
+\begin{equation*}
+ \frac12 e^{\psi(f_j)}\operatorname{sech}(u)
+                         \operatorname{sech}(u-f_j).
+\end{equation*}
+积分归一化来自双曲正切之差的积分。令 $T'_j=T_j-f_j$。由 $u\mapsto f_j-u$ 的对称性，两种标记相对于密度 $\tfrac12\operatorname{sech}^2u$ 的条件相对熵均为 $\psi(f_j)$。加上 $\sigma_k$ 的空间相对熵，得到任一坐标下联合相对熵为
+$-\log Z_k-\mathbb E_{\sigma_k}\sum_{j=k}^n g_j\le H_*$。
+
+对当前 $i$ 的入选矩形 $R$，若 $a\le\sqrt m$ 则取 $k=i$，否则取 $k=i+1$。当 $j\ge k$ 时，$P_j,g_j$ 在 $R$ 上均为两个单变量函数之和，因为空间总深度不超过 $r+b$ 的二进矩形不能同时切开 $R$ 的两轴。在 $R$ 中按 Fubini 定理选取公共基点，将各 $f_j$ 写成
+\begin{equation*}
+ f_j=u_j(y)-v_j(z)+e_j(y,z),\qquad
+ \sum_{j=k}^n|e_j|\le B_R=
+ \begin{cases}
+ K\lambda(1+a),& k=i,\\
+ K\lambda,& k=i+1 .
+ \end{cases}
+\end{equation*}
+这里 $e_j$ 为相对于基点的混合差，故 $B_R\le2K$。用 $S=T+v(Z)$ 和 $S'=T'+u(Y)$ 作局部平移。设密度分别为 $\Phi^+,\Phi^-$，略去相同常数。第一种密度含因子
+$\operatorname{sech}(s_j-v_j(z))\operatorname{sech}(s_j-u_j(y)-e_j)$，
+第二种的误差移到第一项且变为 $+e_j$。删去误差得到同一个 $\Phi^0$，给定 $s$ 时其空间条件律分解为 $\alpha_s\otimes\beta_s$。由对数双曲正割函数的导数模至多一，
+\begin{equation*}
+ |\log(\Phi^0/\Phi^\pm)|\le B_R .
+\end{equation*}
+在 $R$ 上归一化或取给定另一轴和标记的条件律后，密度比两向都至多 $e^{2B_R}$。
+
+\paragraph{为何可使用首末四分之一。}
+设 $d=e^{-4K}/8$。若两轴首尾各四分之一在对应参考条件律下都具有至少 $d$ 的概率，称 $(R,s)$ 正则。记 $\Gamma_R^0$ 为 $\Phi^0$ 在 $R$ 及标记上的归一化概率。每一类分别满足
+\begin{equation}
+ \sum_{r,R}\sigma_k(R)\,\Gamma_R^0\{(R,s)\text{ 不正则}\}
+ \le C_K H_* .
+ \label{zhregular}
+\end{equation}
+对 $Y$ 轴，先给定 $Z,T,I_r(Y)$，这等价于给定 $R,Z,S$。若参考条件概率小于 $d$，则真实概率小于 $1/8$。与均匀四分之一相比，由 Pinsker 不等式至少损失固定正量的相对熵。对 $r$ 求和，每个二进位至多计入两次，链式法则给出上界 $2H_*$。再由密度比转回参考概率。对 $Z$ 轴改用 $Y,T',I_b(Z)$，此时各 $b=n-i-r$ 互异。这就证明了 \eqref{zhregular}。
+
+\section{大系数分离与小系数正交}
+
+当 $a>\sqrt m$ 时使用 $\sigma_{i+1}$。在正则状态下，从 $\alpha_s,\beta_s$ 分别限制在首尾四分之一的四个测度抽取端点，保留原质量，乘积质量至少为 $d^4$。因 $|\Delta f_i|\ge\lambda\rho a>\rho$，至少一个角的绝对值超过 $\rho/4$。每个角的边缘测度均被 $\alpha_s\otimes\beta_s$ 控制。故 $\min(f_i^2,1)$ 的条件均值至少为 $d^4\min(1,\rho^2/16)/4$。用密度比、\eqref{zhregular} 及 \eqref{zhsmall}，按至多 $m$ 种形状求和，得
+\begin{equation*}
+ \sum_{r,R:\,a>\sqrt m}\sigma_{i+1}(R)
+ \le C(\eta m+H_*)\le C'\eta m .
+\end{equation*}
+转到 $\sigma_i$ 至多多付因子 $e^{\kappa_i}$。由 $\mathbb E_{\sigma_i}d_i>\theta/2$，取足够小的 $\eta$ 后，$a\le\sqrt m$ 的正则状态按 \eqref{zhregular} 左端同样方式加权，总量至少为 $\theta m/4$。
+
+对这一类按 $k=i$ 取标记。记 $J_+,J_-$ 为末、首四分之一，定义
+\begin{equation*}
+ U_s=\mathbf1_{J_+}\alpha_s(J_-)-\mathbf1_{J_-}\alpha_s(J_+).
+\end{equation*}
+在另一轴同样以 $L,\beta_s$ 定义 $V_s$。正则状态取 $\Theta_r=s_{I,R}U_s V_s/a$，其余取零。给定 $s$ 后，$f_i\Theta_r$ 的参考积分就是四角差积分乘上 $s_{I,R}/a$，至少为 $\lambda\rho d^4$。
+
+在真实联合律下代入 $s=T+v(Z)$，置 $\widetilde\Theta_r=(\Phi^0/\Phi^+)\Theta_r$，令 $\Pi_r$ 表示给定 $Z,T,I_r(Y)$ 的条件期望。有
+\begin{align*}
+ \Pi_r\widetilde\Theta_r&=0,\qquad \Pi_{r+2}\Theta_r=\Theta_r,\\
+ |\widetilde\Theta_r-\Theta_r|&\le a^{-1}(e^{B_R}-1)\le C_K\lambda,\qquad
+ \sum_r\mathbb E f_i\widetilde\Theta_r\ge c\lambda m .
+\end{align*}
+第一式因密度比恢复了参考积分的分子。第二式只对原测试使用，读出两位即可确定 $Y$ 落在哪个四分之一区间。最后一式用到了 $\int\Phi^0/\int\Phi^+\ge e^{-B_R}$，其中积分在同一个 $R$ 和标记空间上进行。
+
+同奇偶的 $(1-\Pi_r)\Theta_r$ 两两正交，且每项范数至多一。因 $\widetilde\Theta_r$ 已条件中心化，投影收缩性给出
+\begin{equation*}
+ \Big\|\sum_r\widetilde\Theta_r\Big\|_2
+ \le 2\sqrt m+C_K m\lambda\le C'_K\sqrt m .
+\end{equation*}
+与配对下界结合，Cauchy--Schwarz 不等式迫使 $\mathbb E_{\sigma_i} f_i^2\ge c'>0$，该常数与小参数 $\eta$ 无关。这与 \eqref{zhsmall} 矛盾，故每个 $\kappa_i$ 都至少为 $\eta(1-\theta/2)$，求和即得所需的 $H_*$ 下界。
+
+\end{document}

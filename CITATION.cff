@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "For an individual paper use its citation.bib. For the collection cite this version."
+title: "Discrepancy Distributions and Haar Inequalities"
+authors:
+  - name: "Puniru"
+version: "1.0"
+date-released: 2026-12-31
+repository-code: "https://github.com/Puniru01/discrepancy-distributions-and-haar"
+url: "https://github.com/Puniru01/discrepancy-distributions-and-haar/tree/v1.0"
+preferred-citation:
+  type: unpublished
+  authors:
+    - name: "Puniru"
+  title: "Discrepancy Distributions and Haar Inequalities"
+  year: 2026
+  version: "1.0"
+  url: "https://github.com/Puniru01/discrepancy-distributions-and-haar/tree/v1.0"
+  notes: "AIM 536, series B. AI-assisted working papers."

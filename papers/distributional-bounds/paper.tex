@@ -1,0 +1,567 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{graphicx,xcolor,fancyhdr}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{[d]}
+
+\title{Distributional Lower Bounds for Discrepancy in Every Fixed Dimension}
+
+\definecolor{Ocean}{HTML}{006763}
+\definecolor{Slate}{HTML}{22364B}
+\usepackage[unicode,bookmarks=false,colorlinks=true,linkcolor=Ocean,citecolor=Ocean,urlcolor=Ocean]{hyperref}
+\hypersetup{pdfauthor={Puniru},pdftitle={Distributional Lower Bounds for Discrepancy in Every Fixed Dimension},pdfsubject={AIM 536 / B2 / Working paper}}
+\author{Puniru}
+\date{Version 1.0}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{Ocean}\bfseries AIM 536\quad / \quad B2}
+\fancyhead[R]{\sffamily\small\color{Slate}Working paper}
+\fancyfoot[L]{\sffamily\footnotesize\color{Slate}Puniru\quad / \quad v1.0}
+\fancyfoot[R]{\sffamily\small\bfseries\color{Ocean}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{empty}
+\noindent{\sffamily\small\bfseries\color{Ocean}AIM 536\quad / \quad B2\hfill DISTRIBUTIONS AND HAAR\par}
+\vspace{3pt}\noindent{\color{Ocean}\rule{\linewidth}{1.15pt}\par}
+\vspace{12pt}
+{\raggedright\color{Slate}\LARGE\bfseries\@title\par}
+\vspace{11pt}
+{\noindent\sffamily\color{Slate}\bfseries\@author\hfill\normalfont\sffamily\small Working paper\quad / \quad\@date\par}
+\vspace{10pt}}
+\makeatother
+\allowdisplaybreaks[2]
+\raggedbottom
+\tolerance=2600
+\emergencystretch=4em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In every fixed dimension $d\ge2$ the unnormalized discrepancy of
+any $N$ points has absolute value at least
+$c_d(\log(2+N))^{(d-1)/2}$ on a set of measure at least $c_d$.
+The estimate holds for arbitrary real point weights and survives
+the addition of any finite sum of measurable functions, each
+omitting some coordinate. We construct Haar tests supported on
+a prescribed large set by extending marginals to successively
+larger sets. A projection argument gives the extension directly
+on the cube. A second construction on finite products uses signed
+sums of faces. The same tests give a distributional criterion
+for weighted families of local Haar coefficients.
+\end{abstract}
+
+\section{Results and background}
+
+Let $h_N=\log(2+N)$ and use Lebesgue probability on
+unit cubes. All discrepancies below are in counting
+units. The relation $z<x$ is strict in each coordinate.
+A missing-coordinate term is a function independent of
+at least one of the coordinates. Use finite sums of
+such terms throughout. Functions are measurable and finite
+almost everywhere, and equalities are understood up to null sets.
+
+\begin{theorem}\label{finite}
+Fix $d\ge2$. For any $N\ge1$ sites $z_j$ in $[0,1)^d$,
+allowing repetitions, arbitrary $w_j\in\mathbb R$ and
+any sum $V$ of missing-coordinate terms, set
+\[
+    G(x)=\sum_{j\le N}w_j\one_{\{z_j<x\}}
+                    -N\prod_{a=1}^d x_a+V(x).
+\]
+There is $c_d>0$ independent of these data such that
+\[
+           \big|\{x:|G(x)|\ge c_d h_N^{(d-1)/2}\}\big|\ge c_d .
+\]
+\end{theorem}
+
+For ordinary point sets in the plane, Hinrichs \cite{H} proved
+the distributional estimate. In dimensions $d\ge3$, the ordinary
+point-set case of Theorem~\ref{finite} answers the question following
+\cite[Corollary~9.1]{W} by dispensing with an upper moment hypothesis.
+Integrating over the set in the conclusion gives the corresponding
+lower bounds for fixed positive moments. Wengiel
+\cite[Theorem~3.1]{W} obtained low-moment lower bounds with weights.
+The distributional estimate by itself gives no control of the
+negative part of $\log |G|$, which matters for the geometric mean
+in \cite[Remark~3.14]{W}.
+
+The argument starts from the subset expansion and the pairing
+strategy of \cite[Sections~3.6--3.7]{W}. To force a lower bound
+in measure, we seek tests supported entirely where $|G|$ is small.
+Cutting off a Haar function on that set can destroy its cancellation
+along coordinate lines. We restore cancellation by prescribing the
+one-coordinate averages of a correction on a slightly larger set.
+At most $d$ enlargements suffice, so we can choose the initial set
+to keep all the tests inside the prescribed set. One-coordinate
+Haar orthogonality then controls the cost over all depths.
+
+Section~\ref{sec:extension} solves the extension problem by iteration.
+Section~\ref{sec:tests} constructs the tests and Sections~\ref{sec:signal}
+and~\ref{sec:masked} give the applications. The appendix gives an
+alternative construction on finite products. Its consistent choice
+of anchors on faces and their subfaces adapts the argument of
+\cite[Lemma~3.6]{W}.
+
+\section{Prescribing marginals}\label{sec:extension}
+
+Write $\dd=\{1,\ldots,d\}$. On the unit cube let
+$E_i^a$ denote averaging in the dyadic interval of depth
+$i\ge0$ in coordinate $a$ with the others fixed. Let
+$h_i^a$ be the sign of the next bit, positive on the
+right. All intervals are half open. Use unweighted
+Lebesgue $L^2$ throughout. For $S\subseteq\dd$ choose
+levels $(r_a)_{a\in S}$ and set
+\[
+ E_T=\prod_{a\in T}E_{r_a}^a,\quad
+ h_T=\prod_{a\in T}h_{r_a}^a\qquad(T\subseteq S).
+\]
+Empty products denote the identity or the constant one.
+A shape is a vector $r\in\mathbb N_0^d$. Its boxes are the products
+of dyadic intervals of depths $r_a$ on the corresponding axes.
+Write $r_S=(r_a)_{a\in S}$. Constants denoted by $C_d$ may change
+from line to line.
+
+\begin{lemma}\label{extension}
+Fix $\eta=2^{-4d-6}$ and nonempty $S\subseteq\dd$.
+Suppose $A_-\subseteq A_+$ are measurable and
+\begin{equation}\label{layers}
+   E_T\one_{A_+^c}\le \tfrac12\eta^{|T|}
+       \quad\text{on }A_-\quad(\varnothing\ne T\subseteq S).
+\end{equation}
+For any $Z\in L^2$ supported on $A_-$, there is
+$Y\in L^2$ supported on $A_+$ with
+\[
+   E_{\{a\}}Y=E_{\{a\}}Z\quad(a\in S),\qquad
+   \|Y\|_2\le 2\Big(\sum_{a\in S}\|E_{\{a\}}Z\|_2^2\Big)^{1/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Work on the cells of the averaging operators in $S$,
+with all outside coordinates fixed. The following
+definitions on the full space keep track of the
+measurability of all the sections. Put $B=\one_{A_+^c}$.
+For $J\subseteq S$ set
+\[
+ U_J=\bigcap_{K\subseteq J}
+      \{E_{S\setminus K}B\le\tfrac12\eta^{|S\setminus K|}\}.
+\]
+This set depends only on the coordinates in $J$, the
+cells of the remaining coordinates in $S$, and the
+outside coordinates. In particular it is unchanged
+under averaging in $S\setminus J$.
+Then $A_-\subseteq U_S\subseteq A_+$ modulo null sets, and
+$U_S\subseteq U_J$.
+
+The key estimate is
+\begin{equation}\label{small}
+     E_{S\setminus J}\one_{U_S^c}\le 2^d\eta
+                                         \quad\text{on } U_J .
+\end{equation}
+Indeed, any new failure is indexed by a $K$ not contained
+in $J$. Averaging its defining left side in $S\setminus J$
+gives $E_{S\setminus(K\cap J)}B$, at most
+$\tfrac12\eta^{|S\setminus(K\cap J)|}$ on $U_J$.
+Markov's inequality costs at most $\eta^{|K\setminus J|}$
+and summation proves \eqref{small}.
+
+Form the orthogonal projection
+\[
+ P=I-\prod_{a\in S}(I-E_{\{a\}})
+     =\sum_{\emptyset\ne T\subseteq S}(-1)^{|T|+1} E_T.
+\]
+Then $E_{\{a\}}P=E_{\{a\}}$ and
+$\|PZ\|_2^2\le\sum_{a\in S}\|E_{\{a\}}Z\|_2^2$ by
+commutativity of the projections.
+Suppose $PZ'=Z'$ and $E_T Z'$ vanishes off
+$U_{S\setminus T}$ for each nonempty $T\subseteq S$.
+Equation \eqref{small} implies
+\[
+   \|\one_{U_S^c}E_T Z'\|_2
+          \le (2^d\eta)^{1/2}\|E_T Z'\|_2.
+\]
+By the expansion of $P$,
+$\|\one_{U_S^c} Z'\|_2\le 2^d(2^d\eta)^{1/2}\|Z'\|_2
+\le\|Z'\|_2/2$.
+
+Set $Z_0=PZ$ and $Z_{l+1}=P(\one_{U_S^c}Z_l)$.
+The support condition on the averages holds initially
+because $E_T Z_0=E_T Z$ for $T\ne\emptyset$ and $Z$ is
+supported on $U_S$. Indeed $U_S\subseteq U_{S\setminus T}$ and
+the larger set is invariant under averaging in $T$. The same
+observation gives the inductive step from
+\[
+        E_T Z_{l+1}=E_T Z_l-E_T(\one_{U_S} Z_l).
+\]
+Thus $\|Z_l\|_2\le 2^{-l}\|PZ\|_2$.
+Take $Y=\sum_{l\ge0}\one_{U_S} Z_l$ in $L^2$.
+The last identity telescopes and gives all required
+marginals and the norm bound.
+\end{proof}
+
+\section{Corrected tests supported on a prescribed set}\label{sec:tests}
+
+Let $A$ be any measurable set of measure $1-\delta$
+and $n\ge0$. Put $A_d=A$. Recursively, for $j=d$
+down to one, form $A_{j-1}\subseteq A_j$ by imposing
+\eqref{layers} with $A_+=A_j$, for all nonempty
+$T\subseteq\dd$ and all choices $0\le r_a\le n$.
+Then
+\begin{equation}\label{bound}
+                     |A_0^c|\le C_d\delta .
+\end{equation}
+Indeed $\sup_{r_T} E_T\one_{A_j^c}$ is bounded by
+successive directional dyadic maximal operators applied
+to $\one_{A_j^c}$. Each has $L^2$ norm at most two
+by Doob's inequality on lines. Chebyshev and the finite
+union over $T$ thus give $|A_{j-1}^c|\le C_d |A_j^c|$.
+
+For each $S\subseteq\dd$ and tuple $r_S$ of depths up
+to $n$, we construct $\Phi_S(r_S)$ supported on
+$A_{|S|}$, beginning with $\Phi_\emptyset=\one_{A_0}$.
+We want for every $a\in S$
+\begin{equation}\label{cancel}
+ E_{\{a\}}\big(h_{\{a\}}(\Phi_S+\Phi_{S\setminus\{a\}})\big)=0,
+\end{equation}
+where each function uses only its indicated depths.
+We also want
+\begin{equation}\label{square}
+    \sum_{r_S}\|\Phi_S(r_S)\|_2^2\le C_d\delta
+                             \quad(S\ne\emptyset).
+\end{equation}
+
+For nonempty $S$ assume that the construction has been
+made on proper subsets. Apply Lemma~\ref{extension}
+with $A_-=A_{|S|-1}$, $A_+=A_{|S|}$ and
+\[
+                     Z=-h_S\sum_{T\subsetneq S}\Phi_T(r_T).
+\]
+For each $a\in S$, group every term involving $a$ with
+the corresponding term without $a$. By \eqref{cancel}
+at earlier stages,
+\[
+ E_{\{a\}}Z=-h_{S\setminus\{a\}}\,
+        E_{\{a\}}(h_{\{a\}}\Phi_{S\setminus\{a\}}).
+\]
+The term indexed by $S\setminus\{a\}$ is the only one
+left unpaired. Set $\Phi_S=h_S Y$. Then \eqref{cancel}
+holds, and
+\[
+ \|\Phi_S\|_2^2\le 4\sum_{a\in S}
+            \|E_{\{a\}}(h_{\{a\}}\Phi_{S\setminus\{a\}})\|_2^2.
+\]
+For fixed $r_{S\setminus\{a\}}$ the function inside
+the last average apart from the sign is independent of
+$r_a$. For any $f\in L^2$,
+\[
+ h_i^a E_i^a(h_i^a f)=(E_{i+1}^a-E_i^a)f,\qquad
+ \sum_{i=0}^n\|E_i^a(h_i^a f)\|_2^2\le\|f\|_2^2
+\]
+by one-coordinate Haar orthogonality. Thus summing in $r_a$
+costs at most $\|\Phi_{S\setminus\{a\}}\|_2^2$.
+For singleton $S$ we can subtract one from
+$\Phi_\emptyset$ at no cost before applying this bound.
+Thus \eqref{bound} and induction give \eqref{square}.
+
+For a full shape $r$ of depths at most $n$ put
+\[
+        F_r=\sum_{S\subseteq\dd}\Phi_S(r_S),
+        \qquad H_r=\prod_{a=1}^d h_{r_a}^a .
+\]
+Then $F_r$ is supported on $A$ and
+\begin{equation}\label{two}
+     E_{r_a}^a(H_r F_r)=0\quad(a\in\dd),\qquad
+        \big\|\max_r |1-F_r|\big\|_2\le C_d\sqrt\delta .
+\end{equation}
+The first assertion in \eqref{two} follows by pairing
+terms as in \eqref{cancel}. For the second use
+$|1-\Phi_\emptyset|+\sum_{S\ne\emptyset}
+(\sum_{r_S}|\Phi_S(r_S)|^2)^{1/2}$ as a common pointwise
+majorant.
+
+Let $m_r$ be any functions constant on the dyadic boxes of
+the corresponding shapes. For any bounded $U$,
+\begin{equation}\label{pair}
+  \left|\int U\sum_r m_r H_r F_r\right|\le
+             C_d\|U\one_A\|_\infty
+                       \Big(\sum_r\|m_r\|_2^2\Big)^{1/2}.
+\end{equation}
+Indeed expand by $S$, group $m_r H_r$ by fixed $r_S$
+and put $D_{S,\rho}=\sum_{r:r_S=\rho}m_rH_r$. Cauchy--Schwarz
+bounds the contribution of $S$ by
+\[
+ \|U\one_A\|_\infty
+ \Big(\sum_{\rho}\|\Phi_S(\rho)\|_2^2\Big)^{1/2}
+ \Big(\sum_{\rho}\|D_{S,\rho}\|_2^2\Big)^{1/2}.
+\]
+The uncorrected functions $m_r H_r$ belong to distinct tensor
+Haar blocks. They are orthogonal in Lebesgue measure, so the
+last sum of squares is $\sum_r\|m_r\|_2^2$ for each $S$.
+Use \eqref{square} and $\|\Phi_\emptyset\|_2\le1$.
+The same inequality applies to any measurable $U$
+bounded on $A$ by replacing it by $U\one_A$.
+
+\section{Local Haar coefficients and empty boxes}\label{sec:signal}
+
+\begin{lemma}\label{signal}
+Let $\mathcal R$ be a finite set of different shapes,
+of any total depths. Mark a union of boxes in each
+shape, with indicator $m_r$. Suppose
+\[
+            \sum_r m_r\le L,\qquad
+            \sum_r\int m_r\ge\theta L,\qquad L>0.
+\]
+On every marked box $Q$ of shape $r$, assume $G=B_Q$
+plus a sum of missing-coordinate terms, with
+\[
+       \|B_Q\|_{L^\infty(Q)}\le K,\qquad
+           \left|\int_Q B_Q H_r\right|\ge \rho |Q|.
+\]
+Then $|\{|G|\ge c\sqrt L\}|\ge c$ for $c>0$ depending
+only on $d,\theta,\rho,K$, where $\theta,\rho>0$.
+\end{lemma}
+\begin{proof}
+Suppose $|\{|G|\ge c\sqrt L\}|<c$ and take $A$ to be
+its complement, removing also the parts of marked boxes
+where any of their missing-coordinate terms exceeds a
+large cutoff in absolute value. Since there are only
+finitely many of the terms we may arrange $\delta\le2c$.
+Choose $n$ at least every depth. In \eqref{pair} use
+$U=G$ and multiply $m_r$ on each marked box by the sign
+of the indicated pairing. By \eqref{two} the local
+missing-coordinate terms integrate to zero. Indeed, clip each
+such term at the cutoff. It still omits the same coordinate,
+and its value on the support of the tests is unchanged. We deduce
+\[
+ C_d c L\ \ge\ \rho\theta L-K\int\Big(\sum_r m_r\Big)
+                         \max_r |1-F_r|
+      \ \ge\ (\rho\theta-C_d K\sqrt{2c})L ,
+\]
+where the error uses unsigned indicators. This is
+impossible for sufficiently small $c$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Take all shapes of total depth $n=\lceil\log_2 N\rceil+2$.
+Mark boxes containing no sites. With $L=\binom{n+d-1}{d-1}$
+we may use $\theta=3/4$, since the occupied boxes of each shape
+have total measure at most $N2^{-n}\le1/4$. On an empty box
+$Q=\prod I_a$ each site indicator omits a coordinate. Indeed,
+some site coordinate lies below the left endpoint or at least
+at the right endpoint of its interval. Expanding the volume
+term about the lower endpoints leaves, up to missing-coordinate
+terms,
+\[
+     B_Q(x)=-N\prod_a(x_a-\inf I_a).
+\]
+It has size at most $N2^{-n}\le1/4$ and its pairing
+against $H_r$ on $Q$, divided by $|Q|$, has magnitude
+$4^{-d}N2^{-n}\ge4^{-d}/8$. Apply Lemma~\ref{signal}
+and $L\asymp_d h_N^{d-1}$.
+\end{proof}
+
+\section{A weighted criterion for local Haar coefficients}\label{sec:masked}
+
+For a box $Q$ of shape $r$ put $h_Q=\one_Q H_r$, and let
+$x_{\widehat a}$ denote the list of coordinates other than $x_a$.
+We now allow the local size bounds and the weights of the
+coefficients to vary from box to box.
+
+\begin{theorem}\label{masked}
+Let~$F$ be real and integrable and let~$\mathcal R$ be a finite set of distinct shapes. For each~$r\in\mathcal R$ let~$m_r\ge0$ be constant on its boxes, with value~$m_Q$ on~$Q$. Whenever~$m_Q>0$, assume that on~$Q$
+\begin{equation}\label{local}
+ F=B_Q+\sum_{a=1}^d U_{Q,a}(x_{\widehat a}),\qquad
+ \|B_Q\|_\infty\le b_Q\,,
+\end{equation}
+with integrable summands. Let~$b_r$ take the value~$b_Q$ on such boxes and zero elsewhere. For $L,\alpha,B>0$ suppose that
+\begin{equation}\label{budget}
+ \sum_r\int m_r^2\le L,\qquad
+ \Big\|\sum_r m_r b_r\Big\|_2\le BL,\qquad
+ \sum_{r,Q}m_Q\left|\int F h_Q\right|\ge\alpha L\,.
+\end{equation}
+Then~$|\{|F|\ge c\sqrt L\}|\ge c$ for some~$c=c(d,\alpha,B)>0$.
+\end{theorem}
+
+In particular one can take~$0\le m_r\le1$, $\sum_r m_r\le L$ pointwise, $\sum_r\int m_r\ge\theta L$, and on each used box~$b_Q\le B$ and~$|\int Fh_Q|\ge\rho |Q|$. Then~$\alpha=\theta\rho$ works. There is no requirement that the shapes have the same total depth.
+
+\begin{proof}
+Let $u=c_0\sqrt L$, where $c_0>0$ will be chosen below.
+Suppose $|\{|F|>u\}|\le\delta_0$. From $\{|F|\le u\}$ remove
+the parts of all used boxes where at least one $|U_{Q,a}|$
+exceeds a common cutoff, chosen large enough that the remaining
+set $A$ has $\delta=|A^c|\le2\delta_0$. Construct the functions
+$F_r$ of Section~\ref{sec:tests} with $n\ge\max_{r,a}r_a$.
+Let $\sigma_r$ be the sign of $\int Fh_Q$ on each box $Q$ of
+shape $r$, taking either sign at zero. Define
+\[
+ \Psi=\sum_r \sigma_r m_r H_r F_r,\qquad R=\max_r |1-F_r|.
+\]
+By \eqref{pair} and \eqref{budget}, $|\int F\Psi|\le C_d u\sqrt L$.
+
+On a used box, ordinary cancellation gives
+$\int Fh_Q=\int_Q B_Q H_r$. For the corrected integral we can
+clip each $U_{Q,a}$ at the cutoff before applying \eqref{two},
+because $F_r$ vanishes wherever this makes a change on $Q$.
+This gives $\int Fh_Q F_r=\int_Q B_Q H_r F_r$ even when
+$U_{Q,a}$ is only integrable. It follows that
+\[
+ \int F\Psi
+ \ \ge\ \sum_{r,Q}m_Q\left|\int Fh_Q\right|
+        -\int R\sum_r m_r b_r
+ \ \ge\ (\alpha-C_d B\sqrt{2\delta_0})L .
+\]
+The second step uses the common $L^2$ estimate in \eqref{two}.
+Choose $\delta_0$ so the error in parentheses is at most
+$\alpha/2$ and then $c_0$ so $C_d c_0<\alpha/2$ in the
+upper bound. This contradiction gives the claim with
+$c=\min(c_0,\delta_0)$.
+\end{proof}
+
+\paragraph{Critical Haar coefficients.}
+Let~$F=\sum_{|Q|\ge2^{-n}} c_Q h_Q$ with arbitrary real coefficients. On a box of volume~$2^{-n}$ every other summand omits some coordinate locally. Indeed an intersecting tensor that varies on every axis must have all depths at least those of the box, forcing equality of the boxes. Use the masks~$m_Q=1/|c_Q|$ when~$|c_Q|\ge1$ on that layer and zero otherwise. Then~$m_Q b_Q\le1$ with~$B_Q=c_Qh_Q$. If these boxes comprise a fraction at least~$\theta>0$ of all boxes of volume $2^{-n}$ (counting all shapes),~\eqref{budget} holds with~$L=\binom{n+d-1}{d-1}$, $B=1$ and~$\alpha=\theta$. Hence~$|F|\ge c_{d,\theta}\sqrt L$ on a set of measure at least~$c_{d,\theta}$, without any bound on the remaining coefficients.
+
+\appendix
+
+\section{Extending a signed density between two supports}
+
+Here we give a second way to extend the marginals. It uses only
+line averages to construct the nested sets. The price is a longer
+chain of sets between successive corrections.
+
+In a finite product~$X=\prod_{a=1}^s X_a$ use uniform probability~$\lambda=\bigotimes_a\lambda_a$ and let~$E_a$ average in~$X_a$ alone. For~$x\in X$ write~$x^{a,t}$ for replacement of its coordinate~$a$ by~$t$. All constants in this section are uniform for~$1\le s\le d$.
+
+\begin{lemma}\label{filling}
+There are~$\epsilon_d>0$ and~$C_d<\infty$ with the following property. Suppose
+\begin{equation*}
+ B_0\subseteq B_1\subseteq\cdots\subseteq B_{s^2}\subseteq X
+\end{equation*}
+and for each~$j<s^2$, $x\in B_j$ and axis~$a$,
+\begin{equation}\label{growth}
+ \lambda_a\{t:x^{a,t}\in B_{j+1}\}\ge1-\epsilon_d\,.
+\end{equation}
+For any real density~$Z$ supported on~$B_0$ there is a real density~$W$ supported on~$B_{s^2}$ such that
+\begin{equation}\label{extended}
+ E_a W=E_a Z\quad(1\le a\le s),\qquad
+ \|W\|_2^2\le C_d\sum_{a=1}^s\|E_a Z\|_2^2\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A face~$[x_T]$ specifies one entry in each coordinate from~$T\subseteq[s]$. Its degree is~$|T|$, including the empty face of degree zero. On formal real sums of faces define
+\begin{equation*}
+ \partial[x_T]=\sum_{a\in T}(-1)^{|\{b\in T:b<a\}|}[x_{T\setminus\{a\}}]\,.
+\end{equation*}
+The boundary of the empty face is zero and~$\partial^2=0$ by pairwise cancellation. The boundary of a signed mass on full faces records its one-coordinate marginals with alternating signs. We construct a random linear map~$H$ that fills this boundary on the larger support.
+
+\paragraph{Filling with fixed anchors.}
+For~$y\in X$ let~$p_a$ send a face containing~$a$ to itself minus the face with its~$a$ entry replaced by~$y_a$, and send a face missing~$a$ to zero. Let~$q_a$ insert~$y_a$ when~$a$ is absent, with the sign~$(-1)^{|\{b\in T:b<a\}|}$, and give zero when~$a$ is present. Then
+\begin{equation*}
+ \partial q_a+q_a\partial=I-p_a\,.
+\end{equation*}
+Indeed the deletion of any other entry cancels across the two terms. The identity implies that~$p_a$ commutes with~$\partial$. For~$S_y=\sum_{a=1}^s p_1\cdots p_{a-1}q_a$, telescoping gives
+\begin{equation*}
+ \partial S_y+S_y\partial=I-p_1\cdots p_s\,.
+\end{equation*}
+The product vanishes below degree~$s$. Hence~$\partial S_y C=C$ for every cycle~$C$ of degree less than~$s$. On a single face only the first missing axis contributes to~$S_y$. Every resulting face can be formed by replacing a subset of earlier entries by the corresponding anchors and inserting the anchor on that first missing axis. These operations can be performed in increasing coordinate order.
+
+\paragraph{Choosing anchors.}
+Call a face available at level~$l$ if it has a completion in~$B_l$. Every subface is then available at that level. From an available face one may insert or replace the entry on any axis, obtaining a face available at level~$l+1$ for at least a~$1-\epsilon_d$ fraction of choices. This follows by applying~\eqref{growth} to any one completion.
+
+Define~$H$ on faces available at level zero in increasing order of degree~$j$, breaking ties by a fixed ordering, for~$0\le j<s$. Use a single choice of~$H\tau$ for each such face~$\tau$ wherever it occurs. We require
+\begin{equation}\label{homotopy}
+ \partial H\tau+H\partial\tau=\tau
+\end{equation}
+and all terms of~$H\tau$ to be available at level~$(j+1)s$. For a current face form~$C_\tau=\tau-H\partial\tau$, with the second term zero in degree zero. By~\eqref{homotopy} in smaller degrees this is a cycle. Its terms are available at level~$js$. Keep repeated faces separately, with coefficients~$\pm1$. Define~$N_{-1}=0$, $\ell_j=1+jN_{j-1}$ and~$N_j=2^d\ell_j$. Inductively~$C_\tau$ has at most~$\ell_j$ terms and~$S_y C_\tau$ at most~$N_j$.
+
+Begin with the list of terms of~$C_\tau$. At axis~$a=1,\ldots,s$, keep the previous list and adjoin to it the modification of each face by insertion or replacement at~$a$ with a common value~$y_a$. Choose~$y_a$ uniformly among values making all new faces available at level~$js+a$. Before the choice the list has at most~$2^{a-1}\ell_j$ faces available at level~$js+a-1$. Thus the permitted fraction is at least one half if
+\begin{equation*}
+ \epsilon_d=\bigl(2^d\max_{0\le j<d}\ell_j\bigr)^{-1}\,.
+\end{equation*}
+Use fresh randomness for each draw. Set~$H\tau=S_y C_\tau$. Its terms occur in the final list and~$\partial H\tau=C_\tau$, which proves the induction. Only original subfaces of~$\tau$ enter the recursive calls. The intermediate modified faces need no filling of their own.
+
+\paragraph{Norm bound.}
+For a test function~$V$ on full faces write~$V(C)$ for its linear evaluation on a chain of full faces. For each~$T$ of size~$s-1$ we claim
+\begin{equation}\label{normH}
+ \int_{\{[x_T]\ {\rm available\ at\ }0\}}
+       \E|V(H[x_T])|^2\,d\lambda_T(x_T)\le C_d\|V\|_2^2\,.
+\end{equation}
+For a fixed input~$x_T$ in this integral, the anchors used in its evaluation are those for its at most~$2^{s-1}$ original subfaces, including itself. In generation order each draw has conditional density at most two with respect to the uniform coordinate law, even given all earlier choices. The same upper bound holds given just the earlier draws in this sublist. Consequently the joint law of~$x_T$ and the listed draws, with the integral restricted as above and left unnormalized, has density at most~$2^{s2^{s-1}}$ relative to the product of the uniform laws. The list of formal terms before cancellations has a fixed pattern depending only on~$T$. Each output coordinate in a term is either its original entry or one draw on that axis. Distinct coordinates use distinct variables. Under the product law each such term has uniform full coordinates. Cauchy--Schwarz over at most~$N_{s-1}$ terms proves~\eqref{normH}.
+
+Let~$Z^\flat=\sum_x\lambda(x)Z(x)[x]$ and define~$W$ by
+\begin{equation*}
+ \sum_x\lambda(x)W(x)[x]=\E H\partial Z^\flat\,.
+\end{equation*}
+All input faces of~$H$ here are available at level zero. Its full outputs belong to~$B_{s^2}$. Applying~\eqref{homotopy} to the cycle~$\partial Z^\flat$ proves equality of the signed boundaries and hence all the marginals. In the component missing axis~$a$, the input mass is~$(-1)^{a-1}(E_a Z)\,d\lambda_{\widehat a}$. Testing the last display on~$V$ and applying~\eqref{normH} and Cauchy--Schwarz bounds~$|\int WV|$ by~$C_d\|V\|_2(\sum_a\|E_a Z\|_2^2)^{1/2}$. This gives~\eqref{extended}.
+\end{proof}
+
+\section{Applying the finite construction}
+
+Identify the cube with its uniform grid of dyadic atoms at a common
+depth $J>n$ in each coordinate. Take $A$ to be a union of atoms and
+write $\delta=|A^c|$. The following sets replace those of
+Section~\ref{sec:tests}.
+
+Starting from~$A_{d^3}=A$ construct nested sets downwards by
+\begin{equation*}
+ A_l=A_{l+1}\cap
+ \bigcap_{a=1}^d\bigcap_{i<J}
+ \{E_i^a\one_{A_{l+1}^c}\le\epsilon_d\}\,.
+\end{equation*}
+On each line the maximal dyadic intervals of average above~$\epsilon_d$ are disjoint. Hence~$|A_l^c|\le(1+d/\epsilon_d)|A_{l+1}^c|$, so~$|A_0^c|\le C_d\delta$. The loss is independent of~$J$. Put~$K_s=A_{sd^2}$ for~$0\le s\le d$.
+
+Start with $\Phi_\emptyset=\one_{K_0}$. For $|S|=s\ge1$ and
+fixed depths $r_S$ use the same source
+$Z=-h_S\sum_{T\subsetneq S}\Phi_T(r_T)$ as in
+Section~\ref{sec:tests}. Its support is contained in $K_{s-1}$.
+Fix the grid coordinates outside $S$ and one interval of depth
+$r_a$ for each $a\in S$. On this product of sets of grid atoms
+apply Lemma~\ref{filling} with $B_j$ the restriction of
+$A_{(s-1)d^2+j}$ for $0\le j\le s^2$. Indeed \eqref{growth}
+is the condition imposed on these very intervals. Since $s^2\le d^2$,
+the resulting densities combine to a function $W$ supported on $K_s$.
+The local averages are exactly $E_{\{a\}}$ on the corresponding
+products. Multiplying the local squared norm inequalities by the
+measures of the products and summing gives
+\[
+ E_{\{a\}}W=E_{\{a\}}Z\quad(a\in S),\qquad
+ \|W\|_2^2\le C_d\sum_{a\in S}\|E_{\{a\}}Z\|_2^2 .
+\]
+Thus $\Phi_S=h_SW$ gives \eqref{cancel} and the same induction
+gives \eqref{square}, with a changed dimensional constant.
+The arguments for \eqref{two} and \eqref{pair} are unchanged.
+
+This proves Theorem~\ref{masked} on the finite grid by its pairing
+argument. For general integrable $F$, let $F_J$ be its conditional
+average on the full depth-$J$ grid. For $J>\max_{r,a}r_a$, every
+tested Haar function is constant on the atoms and each used box
+is a union of atoms. Thus averaging preserves all the tested
+coefficients and preserves \eqref{local} with the same bounds,
+since the average of each $U_{Q,a}$ still omits $x_a$. The constants
+in the conclusion are independent of $J$. As $F_J\to F$ in $L^1$,
+the measure of $\{|F_J-F|>c\sqrt L/2\}$ is eventually less than $c/2$.
+This proves the theorem with $c/2$.
+
+Finally, in Theorem~\ref{finite} clip each summand of $V$ at height
+$M$. The resulting integrable function $G_M$ has the same local
+$B_Q$ on every empty box as in Section~\ref{sec:signal}, up to
+missing-coordinate terms. With the empty-box indicators as weights,
+Theorem~\ref{masked} applies with $B=1/4$ and
+$\alpha=(3/4)4^{-d}/8$, uniformly in $M$. Since $G_M\to G$ in
+measure, the same halving argument proves Theorem~\ref{finite}
+for the original measurable summands.
+
+\begin{thebibliography}{9}
+\bibitem{H} A.~Hinrichs,
+\emph{A Sharp Distributional Lower Bound for Planar Discrepancy},
+arXiv:2610.33085v1, 2026.
+\bibitem{W} N.~Wengiel,
+\emph{Low Moments, Small Balls and Star Discrepancy},
+arXiv:2611.24934v1, 2026.
+\end{thebibliography}
+\end{document}

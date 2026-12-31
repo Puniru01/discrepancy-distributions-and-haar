@@ -1,0 +1,158 @@
+\documentclass[10pt,a4paper,UTF8,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[a4paper,left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{graphicx,xcolor,fancyhdr}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\title{二维序列在不同矩阶下的小偏差前缀计数}
+
+\definecolor{Ocean}{HTML}{006763}
+\definecolor{Slate}{HTML}{22364B}
+\usepackage[unicode,bookmarks=false,colorlinks=true,linkcolor=Ocean,citecolor=Ocean,urlcolor=Ocean]{hyperref}
+\hypersetup{pdfauthor={Puniru},pdftitle={二维序列在不同矩阶下的小偏差前缀计数},pdfsubject={AIM 536 / B4 / Technical notes in Chinese}}
+\author{Puniru}
+\date{Version 1.0}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{Ocean}\bfseries AIM 536\quad / \quad B4}
+\fancyhead[R]{\sffamily\small\color{Slate}Technical notes in Chinese}
+\fancyfoot[L]{\sffamily\footnotesize\color{Slate}Puniru\quad / \quad v1.0}
+\fancyfoot[R]{\sffamily\small\bfseries\color{Ocean}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{empty}
+\noindent{\sffamily\small\bfseries\color{Ocean}AIM 536\quad / \quad B4\hfill DISTRIBUTIONS AND HAAR\par}
+\vspace{3pt}\noindent{\color{Ocean}\rule{\linewidth}{1.15pt}\par}
+\vspace{12pt}
+{\raggedright\color{Slate}\LARGE\bfseries\@title\par}
+\vspace{11pt}
+{\noindent\sffamily\color{Slate}\bfseries\@author\hfill\normalfont\sffamily\small Technical notes in Chinese\quad / \quad\@date\par}
+\vspace{10pt}}
+\makeatother
+\allowdisplaybreaks[2]
+\raggedbottom
+\tolerance=2600
+\emergencystretch=4em
+\begin{document}
+\maketitle
+\noindent{\small\color{Ocean}中文证明札记\quad / \quad 配合英文工作稿阅读。定理的完整表述与适用范围以同版英文稿为准。}\par
+\section{全局计数问题}
+
+给定平面点列 $z_l\in[0,1)^2$，记
+\[
+ G_j(x)=F(x)+\sum_{l=1}^j b_l\mathbf1_{\{z_l\in[0,x)\}}
+                -jx_1x_2+V_j(x).
+\]
+点可重复，$b_l$ 可取任意实数。主稿中 $F$ 是固定的有界可测函数，$V_j$ 是可随 $j$ 变化的两个有界单变量函数之和。普通情形 $F=V_j=0,\ b_l=1$ 记作 $D_j$。所有范数均按单位方形上的勒贝格概率计算。
+
+对充分大的 $a$，在全体正整数中删去少于 $e^a$ 个前缀长度后，其余每个 $j$ 都同时满足
+\[
+ \|G_j\|_p\ge ca\sqrt{\min(p,a)}\qquad(1\le p\le\infty).
+\]
+更强地，记 $Y_j=G_j-\int G_j$，则对正负两种符号和全部 $1\le v\le a$，
+\[
+ \int(\pm Y_j-ca\sqrt v)_+\ge ca\sqrt v\,e^{-Cv}.
+\]
+关键在于，例外数目与前缀长度的位置和跨度均无关。下面先在任意给定的有限前缀长度集合上证明单个符号、单个阈值的估计。
+
+\section{从任意整数集合抽取二叉树}
+
+设 $\mathcal A$ 含有 $L\ge3$ 个不同的正整数。对 $R=1,2,4,\ldots$，令 $N_R$ 为某个长度 $2^{2R}$ 的半开区间内、间距至少 $2^R$ 的子集的最大大小。从区间内最小的未覆盖整数起，每次用长度 $2^R$ 的半开区间覆盖，可用至多 $N_R$ 个这样的区间完成覆盖。不断把 $R$ 减半，最后每个区间至多含两个整数，故 $L\le2\prod_R N_R$。
+
+在实现 $N_R$ 的子集中找一棵等高二叉树。若某节点下所有叶子的直径为 $D$，要求左右子树按大小排列，间距至少 $D/8$，各子树的直径至多 $D/4$。记能取得的最大高度为 $k_R$，则
+\[
+  k_R\le R,\qquad \log N_R\le C k_R\log(eR/k_R),
+\]
+高度为零时右端按零计。为证后一式，若间距至少 $g$、直径小于 $g2^q$ 且没有高 $k+1$ 的树，则点数至多 $\sum_{j=0}^k\binom qj32^j$。把实际直径等分为 $32$ 格，若两个含有高 $k$ 树的格子编号相差至少五，就可拼成高 $k+1$ 的树。因此所有含高 $k$ 树的格子可并在五个相邻格内，合并部分按 $(q-1,k)$ 归纳，其余各格按 $(q-1,k-1)$ 归纳。由帕斯卡恒等式得证。取 $g=2^R,q=R$ 并用二项式估计即得所述上界。
+
+令 $A=\max_R k_R^{4/5}R^{1/5}$。对 $R\le A$，用 $\log N_R\le R\log2$。对 $R>A$，用 $k_R/R\le(A/R)^{5/4}$ 和 $x\log(e/x)\ll x^{9/10}$，得到 $\log N_R\ll R(A/R)^{9/8}$。在倍增尺度上两部分的和都是 $O(A)$。选取达到最大值的 $R$ 以及 $k=k_R$，则
+\[
+ \log L\ll A=k^{4/5}R^{1/5},\qquad 1\le k\le A\le R.
+\]
+
+令 $m=2R,M=2^m$。用均匀变量 $t$ 的前 $m$ 个二进位选择树叶。对直径为 $D$ 的节点，使用第 $i+1$ 位，其中 $i=m-\lceil\log_2 D\rceil$。由于子树直径至少缩小四倍，沿路径使用的位次严格递增，其他位直接跳过。所得叶子记作 $J(t)$。在深度为 $i$ 的二进区间 $I$ 上，是否使用下一位已由前缀确定。若使用，就称 $I$ 活跃。每条路径恰有 $k$ 个活跃区间。令 $\epsilon_i$ 为下一位符号，右半为正，$A_I(f)=|I|^{-1}\int_I\epsilon_i f$。则
+\[
+ \operatorname{diam}J(I)\le M2^{-i},\qquad
+ A_I(J)\ge M2^{-i}/32\quad(I\text{ 活跃}).
+\]
+前者来自下一次分支的直径界，后者用两个子树的平均值之差至少为 $D/8$。跳过的位对任意 $f(J)$ 的 Haar 系数均为零。
+
+\section{把时间分支数与空间尺度数分开}
+
+固定一个符号，写 $G(t,x)=\pm Y_{J(t)}(x)$，$A_i=A_I(G)$，取 $n=m+3$。在活跃区间 $I$ 上测试深度对 $(r,n-i-r)$，$0\le r<R$。标记不含 $\min_I J<l\le\max_I J$ 所对应点的矩形。每个形状被标记的面积至少为 $7/8$。用 $d_i$ 表示当前点在这 $R$ 个形状中被标记的比例。在标记矩形上，后续时间系数 $A_j$ 的空间混合差分等于
+\[
+ \mp A_{I_j(t)}(J)(x_{1,+}-x_{1,-})(x_{2,+}-x_{2,-})
+ \qquad (j\ge i).
+\]
+原因是 $F$ 在时间差中消失，矩形外的点与单变量项在混合差分中消失。上式绝对值至多 $2^{i-j}/8$。当 $j=i$ 且各轴端点分居首尾四分之一区间时，绝对值至少为 $1/1024$，符号固定。
+
+\subsection{固定时间路径上的估计}
+
+取 $\lambda=R^{-1/2}$，在活跃区间上令 $f_i=\lambda A_i+P_i$，其中 $P_i$ 是深度和不超过 $n-i$ 的空间二进矩形指示函数的线性组合。令 $g_i=\eta(1-d_i)$。在跳过的层上把 $f_i,g_i,d_i$ 均置零。设 $\psi(u)=\log(\sinh(u)/u)$，在零处取连续延拓。对充分小的绝对常数 $\eta>0$，每条时间路径都有
+\[
+ H_*=-\log\int\exp\Big(-\sum_i(g_i+\psi(f_i))\Big)\,dx\ge\eta k/2.
+\]
+这里检验 B1 定理 1.1 证明中两个条件分布的比较怎样适应 $k$ 与 $R$ 不同的情形。
+
+令 $Z_i$ 为只含第 $i$ 层及以后各项的指数积分，$\sigma_i$ 为对应的归一化空间分布。若上式不成立，某个活跃层满足 $\kappa_i=\log(Z_{i+1}/Z_i)<\eta/2$。由 $\mathbb E_{\sigma_i}e^{g_i+\psi(f_i)}=e^{\kappa_i}$ 得
+$\mathbb E_{\sigma_i}d_i>1/2$ 且 $\mathbb E_{\sigma_i}f_i^2\ll\eta$。
+
+对 $j\ge i$，校正项和罚项在当前标记矩形上都能写成两个单变量函数之和。混合差分界允许写 $f_j=u_j(y)-v_j(z)+e_j(y,z)$，其中 $\sum_j|e_j|\le2\lambda$。按 B1 第三节，在给定空间点后加入独立标记 $T_j$，其条件密度为
+\[
+ \frac{e^{\psi(f_j)}}{2\cosh t\,\cosh(t-f_j)} .
+\]
+在 $T$ 和 $T-f$ 两组坐标中，联合相对熵都至多为 $H_*$。分别平移至 $T+v$ 和 $T-f+u$ 后去掉误差项，得到同一参考分布。在给定平移标记后，两空间坐标独立。由于 $|(\log\cosh)'|\le1$，归一化条件密度比至多为 $e^{4\lambda}$。
+
+若参考分布在任一轴的首尾四分之一区间中有一处质量低于 $e^{-4}/8$，原条件分布中相应质量低于 $1/8$，因而有固定正熵损失。每轴的测试深度互异，每一位至多进入两次连续两位的测试。由熵链式法则，坏状态总质量至多 $C H_*\ll\eta R$。故好状态的标记质量总和至少为 $R/4$。按 B1 式 (11)、(12) 用四角差分配对，收益至少为 $c\lambda R$。校正后的测试之和范数至多 $2\sqrt R+C\lambda R$，其中第一项来自按深度奇偶分组的正交性，第二项来自密度比校正。因此 $\mathbb E_{\sigma_i} f_i^2$ 有绝对正常数下界，矛盾。
+
+\subsection{有界密度与共同例外集}
+
+按 A2.1 定理 1.1 的证明，取 $u=\min(v,k)$、$\beta=c_0\sqrt{u/k}$、$D_*=\exp(C_0u)$。从 $P^{(0)}=1$ 起，在活跃层令 $b_i^*=\mathbf1_{\{P^{(i)}<D_*\}}$，选取 $P_i$ 使 $\int P^{(i)}b_i^*\log\cosh f_i\,dx$ 最小，再更新
+\[
+ P^{(i+1)}=P^{(i)}(1+\beta b_i^*\epsilon_i\tanh f_i).
+\]
+跳过的位不更新。终值记作 $P$，令 $d\nu=P\,dt\,dx$。一阶条件保持每个后续标记矩形的质量。反向平均未来的符号可恢复当前密度。因此
+\[
+ \mathbb E_\nu\sum_i d_i\ge7k/8,\qquad
+ \lambda\int PG=\beta\sum_i\mathbb E_\nu b_i^* f_i\tanh f_i.
+\]
+将运行密度平方除以 $(1+\beta^2)$ 的已用位数次方，得到上鞅。终点的已用位数恒为 $k$，故 $\int P^2\le e^{c_0^2u}$。密度一旦达到阈值就冻结，因而 $P\le2D_*$ 且 $\delta=\nu\{P\ge D_*\}\le e^{-(C_0-c_0^2)u}$。
+
+在未冻结集上用熵不等式和固定路径估计，结合 $\psi(f)\le f\tanh f$，得增益和的下界
+\[
+ (1-\delta)\eta k/2-c_0^2u-H_{\rm bin}(\delta)-\eta k/8\ge ck .
+\]
+其中 $H_{\rm bin}$ 为二元熵。先取 $c_0$ 小，再取 $C_0$ 大，使熵损失小于 $\eta/32$，即可覆盖 $k=1$。由 $Rk\ge A^2$ 和 $Rk^2\ge A^3$，
+\[
+ \int PG\ge c\sqrt{Rk\min(v,k)}
+ \gg (\log L)\sqrt{\min(v,\log L)} .
+\]
+减去下界的一半并用密度上界，即得至少一个叶子的单侧积分尾界。对任意 $\lceil e^{a/2}\rceil$ 个前缀长度使用此结论，再对两个符号和从一到覆盖 $a$ 的二进阈值取并，例外总数少于 $e^a$。向上舍入阈值可得全部 $v$ 的结论。对 $p\le a$ 取 $v=p$ 并用 $z^p\ge b^{p-1}(z-b)_+$，对 $p>a$ 用范数单调性，最后用 $\|Y_j\|_p\le2\|G_j\|_p$。
+
+\section{小值概率与几何平均}
+
+补充稿 B4.1 允许 $F$ 和单变量项几乎处处有限且可测。对同一棵树取 $U=e^{\mathrm i\tau G_{J(t)}}$、$\chi=\int U$。选 $n\ge2R+2$，令 $\rho=M2^{-n}$、$w=|\tau|\rho\le1$。在活跃区间 $I$ 内取 $t,t'$，考虑 $U(t)\overline{U(t')}$。标记矩形上相位差中固定项消失，除单变量项外只剩一个双线性项。由 B3 第三节的展开，每个区间在 $R$ 个形状上的累计误差为 $O(1+w\sqrt R+Rw^2)$。设 $d_I=(J-\min_I J)/(M2^{-i})$，$M_I$ 为 $U$ 在 $I$ 上的时间平均。保留主项后得到
+\[
+ \sum_I |I|A_I(d_I)\int |M_I|^2\ge k|\chi|^2/32,
+\]
+因为每条路径恰有 $k$ 个活跃区间，且 $A_I(d_I)\ge1/32$。与时间和空间的正交上界比较，得
+\[
+ |\chi|^2\ll (w\sqrt{kR})^{-1}+k^{-1/2}+w+\rho.
+\]
+调整 $n$ 平衡误差，再用高斯函数控制区间指示函数，对 $v\ge1$ 得
+\[
+ \int_0^1\mathbb P_x\{|G_{J(t)}|\le v\}\,dt
+ \ll(v/\sqrt{kR})^{1/4}+k^{-1/4}.
+\]
+
+在任意 $\lceil e^{a/2}\rceil$ 个前缀长度中选间距至少 $e^{a^3}$ 的极大子集。若其大小至少为 $e^{a/4}$，两个小值事件的交集迫使两者之差至多为 $2v$。差中 $F$ 消失，按 B3 定理 1.1 的平面估计，再取二阶矩，即有一个前缀的小值概率至多 $C(v/a)^{1/16}$。否则有至少 $e^{a/4}$ 个前缀长度落在长度 $2e^{a^3}$ 的区间内。此时 $R\ll a^3$、$k\gg a^{1/2}$ 且 $\sqrt{kR}\gg a$，上式给出同一结论。
+
+对半径作二进离散化后，删去少于 $e^a$ 个例外即可同时控制所有 $v\ge1$。若 $F=0$，对 $v<1$ 将半径一的界与 B3 的 $Cv^{1/8}$ 取几何平均，得到 $C(v/a)^{1/32}$。积分负对数的尾概率得 $\exp\int\log|G_j|\ge ca$。一般 $F$ 时相应结论适用于 $1+|G_j|$。
+
+结合 A2 定理 1.1 的同一条点列给出的下界例，普通情形最终得到
+\[
+ \sup_{(z_l)}\log\!\left(1+\#\{j\ge1:\|D_j\|_p\le B\}\right)
+ \asymp\max\{B^{2/3},B/\sqrt{\max(1,p)}\}
+ \quad(0\le p\le\infty).
+\]
+这里零阶为几何平均。零到一阶之间用几何平均和算术平均夹住即可。
+
+\end{document}
